@@ -1,3 +1,11 @@
+/* The phone-shell demo page itself never scrolls — only the screen content
+   inside .lino-scroll does — so no outer browser scrollbar ever appears. */
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
 .lino-scroll {
   scrollbar-width: none;
   -ms-overflow-style: none;

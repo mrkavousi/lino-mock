@@ -2,12 +2,14 @@ import React from 'react';
 import { Icon } from '../core/Icon.jsx';
 
 /** Small icon+label tile — quick-access shortcuts, financial-services 4-up grid, daily services. */
-export function ServiceGridItem({ icon, label, dark = false, disabled = false, badge }) {
+export function ServiceGridItem({ icon, label, dark = false, disabled = false, badge, onClick }) {
   return (
-    <div style={{
-      display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, width: 72,
-      opacity: disabled ? 0.4 : 1, cursor: disabled ? 'not-allowed' : 'pointer', position: 'relative',
-    }}>
+    <div
+      onClick={disabled ? undefined : onClick}
+      style={{
+        display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, width: 72,
+        opacity: disabled ? 0.4 : 1, cursor: disabled ? 'not-allowed' : 'pointer', position: 'relative',
+      }}>
       <div style={{
         width: 56, height: 56, borderRadius: 18, display: 'flex', alignItems: 'center', justifyContent: 'center',
         background: dark ? '#1E293B' : '#FFFFFF', border: dark ? 'none' : '1px solid var(--border-subtle)',

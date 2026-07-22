@@ -2,6 +2,7 @@ export { Icon } from './components/core/Icon.jsx';
 export { Button } from './components/core/Button.jsx';
 export { Card } from './components/core/Card.jsx';
 export { IconButton } from './components/core/IconButton.jsx';
+export { BottomSheet } from './components/core/BottomSheet.jsx';
 export { StatusBadge } from './components/feedback/StatusBadge.jsx';
 export { ProgressBar } from './components/feedback/ProgressBar.jsx';
 export { BottomNav } from './components/navigation/BottomNav.jsx';

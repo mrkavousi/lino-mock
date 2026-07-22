@@ -2,35 +2,22 @@ import React, { useState } from 'react';
 import { WalletCard, TransactionRow, ServiceGridItem, SectionHeader, IconButton } from '../design-system/index.js';
 import { transactionsByCurrency, wallets } from '../data.js';
 
-const QUICK_ACTION_PRESETS = {
-  default: [
-    { icon: 'refresh-cw', label: 'تراکنش' },
-    { icon: 'repeat', label: 'تبدیل ارز' },
-    { icon: 'send', label: 'انتقال' },
-    { icon: 'wifi', label: 'اینترنت' },
-  ],
-  bills: [
-    { icon: 'zap', label: 'برق' },
-    { icon: 'droplet', label: 'آب' },
-    { icon: 'flame', label: 'گاز' },
-    { icon: 'phone', label: 'تلفن' },
-  ],
-  investing: [
-    { icon: 'line-chart', label: 'سرمایه گذاری' },
-    { icon: 'coins', label: 'طلا' },
-    { icon: 'send', label: 'انتقال' },
-    { icon: 'repeat', label: 'تبدیل ارز' },
-  ],
-};
+// Quick Access per roadmap: Transfer, Exchange, Transactions only (Internet
+// removed — it stays reachable from Financial Services instead).
+const QUICK_ACTIONS = [
+  { action: 'transfer', icon: 'send', label: 'انتقال' },
+  { action: 'exchange', icon: 'repeat', label: 'تبدیل ارز' },
+  { action: 'transactions', icon: 'list', label: 'تراکنش‌ها' },
+];
 
-export function Home({ dark, setDark, walletIndex, setWalletIndex, quickActionsPreset = 'default' }) {
+export function Home({ dark, setDark, walletIndex, setWalletIndex, onOpenTransfer, onOpenExchange, onOpenTransactions }) {
   const [showBalance, setShowBalance] = useState(true);
   const wallet = wallets[walletIndex];
   const displayWallet = showBalance ? wallet : { ...wallet, balance: '•••••••' };
   const txs = transactionsByCurrency[wallet.currency] || [];
   const bg = dark ? 'var(--dark-surface-page)' : 'var(--surface-page)';
   const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const quickActions = QUICK_ACTION_PRESETS[quickActionsPreset] || QUICK_ACTION_PRESETS.default;
+  const handlers = { transfer: onOpenTransfer, exchange: onOpenExchange, transactions: onOpenTransactions };
 
   return (
     <div style={{ background: bg, minHeight: '100%', padding: '16px 20px 100px', display: 'flex', flexDirection: 'column', gap: 24, boxSizing: 'border-box' }}>
@@ -65,12 +52,12 @@ export function Home({ dark, setDark, walletIndex, setWalletIndex, quickActionsP
           </div>
         </div>
         <div style={{ background: 'var(--lino-blue-2)', display: 'flex', justifyContent: 'space-around', padding: '18px 8px 14px' }}>
-          {quickActions.map(q => <ServiceGridItem key={q.label} {...q} dark />)}
+          {QUICK_ACTIONS.map(q => <ServiceGridItem key={q.action} icon={q.icon} label={q.label} dark onClick={handlers[q.action]} />)}
         </div>
       </div>
 
       <div>
-        <SectionHeader title="تراکنش های اخیر" actionLabel="مشاهده همه" onAction={() => {}} dark={dark} />
+        <SectionHeader title="تراکنش های اخیر" actionLabel="مشاهده همه" onAction={onOpenTransactions} dark={dark} />
         <div style={{ background: dark ? 'var(--dark-surface-card)' : '#fff', borderRadius: 20, border: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-subtle)'}`, overflow: 'hidden' }}>
           {txs.map((t, i) => <TransactionRow key={i} {...t} />)}
         </div>
