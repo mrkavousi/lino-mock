@@ -9,6 +9,7 @@ import { Profile } from './screens/Profile.jsx';
 import { TransferCenter } from './screens/TransferCenter.jsx';
 import { TransactionCenter } from './screens/TransactionCenter.jsx';
 import { CurrencyExchange } from './screens/CurrencyExchange.jsx';
+import { FlowRouter } from './screens/financial/FlowRouter.jsx';
 
 function StatusBar({ dark }) {
   const c = dark ? '#fff' : '#121826';
@@ -36,8 +37,10 @@ export function App() {
   const [walletIndex, setWalletIndex] = useState(0);
   const [dark, setDark] = useState(false);
   const [transferSheetOpen, setTransferSheetOpen] = useState(false);
+  const [activeFlow, setActiveFlow] = useState(null); // { key, preset } | null
 
   const goHome = () => setTab('home');
+  const exitFlow = () => { setActiveFlow(null); setTab('home'); };
 
   const screens = {
     home: (
@@ -51,7 +54,13 @@ export function App() {
         onOpenTransactions={() => setTab('transactionCenter')}
       />
     ),
-    financial: <Financial dark={dark} />,
+    financial: (
+      <Financial
+        dark={dark}
+        onOpenTransfer={() => setTransferSheetOpen(true)}
+        onOpenFlow={(key, preset) => setActiveFlow({ key, preset })}
+      />
+    ),
     investment: <Investment dark={dark} />,
     international: <International dark={dark} />,
     profile: <Profile dark={dark} />,
@@ -60,21 +69,24 @@ export function App() {
     currencyExchange: <CurrencyExchange dark={dark} onBack={goHome} />,
   };
 
-  // Tabs that own the bottom navigation; secondary flows (opened from Quick
-  // Access) hide it in favor of their own back button.
-  const showBottomNav = ['home', 'financial', 'investment', 'international', 'profile'].includes(tab);
+  // Navigating a bottom-nav tab always exits whatever Financial Services flow is
+  // in progress, so the nav stays clickable and predictable from anywhere.
+  function changeTab(key) {
+    setActiveFlow(null);
+    setTab(key);
+  }
 
   return (
     <div style={{ minHeight: '100vh', background: '#E8EDF2', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 32, fontFamily: 'var(--font-fa)' }}>
       <div dir="rtl" style={{ position: 'relative', width: 393, height: 852, borderRadius: 44, overflow: 'hidden', background: dark ? 'var(--dark-surface-page)' : '#fff', boxShadow: 'var(--shadow-card)', display: 'flex', flexDirection: 'column', border: '1px solid rgba(6,71,137,0.1)' }}>
         <StatusBar dark={dark} />
         <div className="lino-scroll" style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', display: 'flex', flexDirection: 'column' }}>
-          <div style={{ flex: 1 }}>{screens[tab]}</div>
-          {showBottomNav && (
-            <div style={{ position: 'sticky', bottom: 0, flexShrink: 0 }}>
-              <BottomNav active={tab} dark={dark} onChange={setTab} />
-            </div>
-          )}
+          <div style={{ flex: 1 }}>
+            {activeFlow ? <FlowRouter flow={activeFlow} dark={dark} onExit={exitFlow} /> : screens[tab]}
+          </div>
+          <div style={{ position: 'sticky', bottom: 0, flexShrink: 0, zIndex: 10 }}>
+            <BottomNav active={tab} dark={dark} onChange={changeTab} />
+          </div>
         </div>
 
         <BottomSheet open={transferSheetOpen} onClose={() => setTransferSheetOpen(false)} dark={dark} title="انتقال">
