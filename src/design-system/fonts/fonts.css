@@ -1,0 +1,36 @@
+/* Vazir — Lino's brand Persian font. Falls back to Vazirmatn (Google Fonts) then system sans. */
+@font-face {
+  font-family: 'Vazir';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('./Vazir-Light.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Vazir';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./Vazir.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Vazir';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./Vazir-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Vazir';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./Vazir-Bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Vazir';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('./Vazir-Black.woff2') format('woff2');
+}

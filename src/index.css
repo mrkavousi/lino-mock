@@ -1,0 +1,9 @@
+.lino-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.lino-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
