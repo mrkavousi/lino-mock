@@ -2,7 +2,7 @@ import React from 'react';
 import { IconButton, ContactAvatar, TransactionRow, SectionHeader, Button } from '../design-system/index.js';
 import { contacts, transactionsByCurrency, wallets } from '../data.js';
 
-export function Transfer({ dark, walletIndex }) {
+export function Transfer({ dark, walletIndex, onOpenTransfer }) {
   const wallet = wallets[walletIndex];
   const txs = transactionsByCurrency[wallet.currency] || [];
   const bg = dark ? 'var(--dark-surface-page)' : '#fff';
@@ -26,7 +26,7 @@ export function Transfer({ dark, walletIndex }) {
       </div>
 
       <div style={{ marginTop: 'auto' }}>
-        <Button variant="primary" icon="send" fullWidth>انتقال جدید</Button>
+        <Button variant="primary" icon="send" fullWidth onClick={onOpenTransfer}>انتقال جدید</Button>
       </div>
     </div>
   );

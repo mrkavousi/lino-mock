@@ -1,9 +1,13 @@
-/* The phone-shell demo page itself never scrolls — only the screen content
-   inside .lino-scroll does — so no outer browser scrollbar ever appears. */
 html, body {
-  height: 100%;
   margin: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+}
+
+/* The app fills exactly one viewport (dvh accounts for mobile browser chrome);
+   only .lino-scroll inside it scrolls, so the bottom nav stays pinned in view. */
+.lino-app-shell {
+  height: 100vh;
+  height: 100dvh;
 }
 
 .lino-scroll {

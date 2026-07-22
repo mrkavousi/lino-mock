@@ -1,3 +1,9 @@
+export const recentCardRecipients = [
+  { name: 'علی پروین', bank: 'بانک ملت', last4: '4291' },
+  { name: 'سارا مدنی', bank: 'بانک ملی', last4: '7742' },
+  { name: 'محمد رضایی', bank: 'بانک پاسارگاد', last4: '1180' },
+];
+
 export const contacts = [
   { initials: 'DK', name: 'داوود کاووسی' },
   { initials: 'MR', name: 'محمد رضایی' },

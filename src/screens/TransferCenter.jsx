@@ -3,6 +3,10 @@ import { Icon, IconButton } from '../design-system/index.js';
 
 const OPTIONS = [
   {
+    key: 'cardToCard', icon: 'credit-card', label: 'کارت به کارت',
+    help: 'انتقال با شماره ۱۶ رقمی کارت — تشخیص خودکار بانک',
+  },
+  {
     key: 'lino2lino', icon: 'zap', label: 'لینو به لینو',
     help: 'آنی — بدون کارمزد — فقط بین کاربران لینو',
   },
