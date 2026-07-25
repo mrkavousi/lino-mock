@@ -2,9 +2,9 @@ import React from 'react';
 import { Icon } from '../core/Icon.jsx';
 
 const MAP = {
-  done: { bg: 'var(--status-success-bg)', fg: 'var(--lino-green)', icon: 'check', label: 'Done' },
-  pending: { bg: 'var(--status-pending-bg)', fg: '#DF7F00', icon: 'clock', label: 'Pending' },
-  failed: { bg: 'rgba(240,68,56,0.12)', fg: 'var(--status-error)', icon: 'x', label: 'Failed' },
+  done: { bg: 'var(--lino-green)', fg: 'var(--lino-blue)', icon: 'check', label: 'Done' },
+  pending: { bg: 'var(--lino-blue)', fg: 'var(--lino-green)', icon: 'clock', label: 'Pending' },
+  failed: { bg: 'var(--status-error-bg)', fg: 'var(--status-error-dark)', icon: 'x', label: 'Failed' },
 };
 
 export function StatusBadge({ status = 'done', label }) {

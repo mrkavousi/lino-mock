@@ -42,8 +42,8 @@ export function InternetPackages({ dark, preset, onExit }) {
     <FlowShell dark={dark} title="بسته اینترنت" step={step} steps={STEPS} onBack={back}>
       {step === 0 && (
         <>
-          <div>
-            <div style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub, marginBottom: 8 }}>شماره موبایل</div>
+          <div data-name="phone-number-field">
+            <div data-name="phone-number-label" style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub, marginBottom: 8 }}>شماره موبایل</div>
             <input
               value={phone}
               onChange={(e) => setPhone(e.target.value.replace(/[^0-9]/g, '').slice(0, 11))}
@@ -58,14 +58,14 @@ export function InternetPackages({ dark, preset, onExit }) {
             />
           </div>
           {phone.length === 11 && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderRadius: 14, background: 'var(--lino-blue-soft)' }}>
+            <div data-name="operator-detected-banner" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderRadius: 14, background: 'var(--lino-blue-soft)' }}>
               <Icon name="wifi" size={16} color="var(--lino-blue)" />
               <span style={{ fontFamily: 'var(--font-fa)', fontSize: 13, color: 'var(--lino-blue)' }}>
                 {operator ? `اپراتور شناسایی شد: ${operator.name}` : 'اپراتور شناسایی نشد'}
               </span>
             </div>
           )}
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth disabled={phone.length !== 11 || !operator} onClick={() => setStep(1)}>ادامه</Button>
           </div>
         </>
@@ -73,7 +73,7 @@ export function InternetPackages({ dark, preset, onExit }) {
 
       {step === 1 && (
         <>
-          <div style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 14, color: fg }}>نوع خط</div>
+          <div data-name="line-type-label" style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 14, color: fg }}>نوع خط</div>
           {['دائمی (Postpaid)', 'اعتباری (Prepaid)'].map(t => (
             <button key={t} onClick={() => setLineType(t)} style={{
               display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', borderRadius: 16, cursor: 'pointer',
@@ -85,7 +85,7 @@ export function InternetPackages({ dark, preset, onExit }) {
               {lineType === t && <Icon name="check" size={16} color="var(--lino-blue)" />}
             </button>
           ))}
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth disabled={!lineType} onClick={() => setStep(2)}>ادامه</Button>
           </div>
         </>
@@ -93,7 +93,7 @@ export function InternetPackages({ dark, preset, onExit }) {
 
       {step === 2 && (
         <>
-          <div style={{ display: 'flex', gap: 8, overflowX: 'auto' }}>
+          <div data-name="duration-filter-row" style={{ display: 'flex', gap: 8, overflowX: 'auto' }}>
             {['همه', '۱ هفته', '۱ ماهه', '۳ ماهه'].map(d => (
               <button key={d} onClick={() => setDurationFilter(d)} style={{
                 flexShrink: 0, padding: '6px 14px', borderRadius: 999, cursor: 'pointer', border: 'none',
@@ -103,7 +103,7 @@ export function InternetPackages({ dark, preset, onExit }) {
               }}>{d}</button>
             ))}
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div data-name="package-list" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {filteredPackages.map(p => (
               <button key={p.id} onClick={() => setPkg(p)} style={{
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 16px', borderRadius: 16, cursor: 'pointer',
@@ -111,14 +111,14 @@ export function InternetPackages({ dark, preset, onExit }) {
                 background: pkg?.id === p.id ? 'var(--lino-blue-soft)' : 'transparent', textAlign: 'right',
               }}>
                 <span style={{ fontFamily: 'var(--font-en)', fontWeight: 700, fontSize: 13, color: fg }}>{p.price}</span>
-                <div>
-                  <div style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: fg }}>{p.title}</div>
-                  <div style={{ fontFamily: 'var(--font-fa)', fontSize: 11, color: sub }}>{p.duration} · {p.type}</div>
+                <div data-name="package-info">
+                  <div data-name="package-title" style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: fg }}>{p.title}</div>
+                  <div data-name="package-meta" style={{ fontFamily: 'var(--font-fa)', fontSize: 11, color: sub }}>{p.duration} · {p.type}</div>
                 </div>
               </button>
             ))}
           </div>
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth disabled={!pkg} onClick={() => setStep(3)}>ادامه</Button>
           </div>
         </>

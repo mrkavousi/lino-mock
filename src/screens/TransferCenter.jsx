@@ -30,11 +30,11 @@ export function TransferCenter({ dark, onSelect }) {
   const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+    <div data-name="transfer-center-list" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
       {OPTIONS.map(opt => (
-        <div key={opt.key} style={{ borderBottom: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-subtle)'}` }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 2px' }}>
-            <div style={{ width: 40, height: 40, borderRadius: 999, background: 'var(--lino-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <div key={opt.key} data-name="transfer-option-row" style={{ borderBottom: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-subtle)'}` }}>
+          <div data-name="transfer-option-header" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 2px' }}>
+            <div data-name="transfer-option-icon-circle" style={{ width: 40, height: 40, borderRadius: 999, background: 'var(--lino-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <Icon name={opt.icon} size={18} color="#fff" />
             </div>
             <button
@@ -44,14 +44,14 @@ export function TransferCenter({ dark, onSelect }) {
               {opt.label}
             </button>
             <IconButton
-              icon="help-circle"
+              icon="circle-help"
               size={28}
               dark={dark}
               onClick={() => setOpenHelp(h => (h === opt.key ? null : opt.key))}
             />
           </div>
           {openHelp === opt.key && (
-            <div style={{ padding: '0 2px 14px', fontFamily: 'var(--font-fa)', fontSize: 12, color: sub, lineHeight: 1.9 }}>
+            <div data-name="transfer-option-help-text" style={{ padding: '0 2px 14px', fontFamily: 'var(--font-fa)', fontSize: 12, color: sub, lineHeight: 1.9 }}>
               {opt.help}
             </div>
           )}

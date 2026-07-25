@@ -35,6 +35,8 @@
 --status-pending:#DF7F00;
 --status-pending-bg:#2B629A;
 --status-error:#F04438;
+--status-error-bg:rgba(240,68,56,0.12);
+--status-error-dark:#912018;
 --status-gold:#FFBE32;
 --status-gold-2:#FFD764;
 

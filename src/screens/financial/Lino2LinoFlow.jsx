@@ -27,7 +27,7 @@ export function Lino2LinoFlow({ dark, onExit }) {
     <FlowShell dark={dark} title="لینو به لینو" step={step} steps={STEPS} onBack={back}>
       {step === 0 && (
         <>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderRadius: 14, border: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-default)'}` }}>
+          <div data-name="contact-search-bar" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderRadius: 14, border: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-default)'}` }}>
             <Icon name="search" size={16} color={sub} />
             <input
               value={query}
@@ -36,13 +36,13 @@ export function Lino2LinoFlow({ dark, onExit }) {
               style={{ flex: 1, border: 'none', outline: 'none', background: 'none', fontFamily: 'var(--font-fa)', fontSize: 13, color: fg }}
             />
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div data-name="contacts-list" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {filtered.map(c => (
               <button key={c.initials} onClick={() => { setContact(c); setStep(1); }} style={{
                 display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', borderRadius: 16, cursor: 'pointer',
                 border: 'none', background: 'transparent', textAlign: 'right',
               }}>
-                <div style={{ width: 40, height: 40, borderRadius: 999, background: 'var(--lino-blue)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-en)', fontWeight: 600, fontSize: 13, flexShrink: 0 }}>
+                <div data-name="contact-avatar" style={{ width: 40, height: 40, borderRadius: 999, background: 'var(--lino-blue)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-en)', fontWeight: 600, fontSize: 13, flexShrink: 0 }}>
                   {c.initials}
                 </div>
                 <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: fg }}>{c.name}</span>

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { IconButton, Icon, TransactionRow, StatusBadge, Button, BottomSheet } from '../design-system/index.js';
+import { IconButton, Icon, TransactionRow, BottomSheet } from '../design-system/index.js';
 import { transactionsByCurrency } from '../data.js';
+import { TransactionDetails } from './TransactionDetails.jsx';
 
 const WALLET_FILTERS = ['همه', 'IRR', 'USD', 'TRY'];
 const DATE_FILTERS = ['امروز', 'هفته گذشته', 'ماه گذشته', '۳ ماه گذشته', 'دلخواه'];
@@ -8,37 +9,6 @@ const DATE_FILTERS = ['امروز', 'هفته گذشته', 'ماه گذشته', 
 const ALL_TRANSACTIONS = Object.entries(transactionsByCurrency).flatMap(([currency, txs]) =>
   txs.map(t => ({ ...t, currency }))
 );
-
-function TransactionDetails({ tx, dark }) {
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const rows = [
-    ['وضعیت', <StatusBadge key="s" status={tx.status} />],
-    ['مبلغ', `${tx.negative ? '-' : ''}${tx.amount}`],
-    ['کیف پول', tx.currency],
-    ['گیرنده / پذیرنده', tx.name],
-    ['تاریخ و ساعت', tx.date],
-    ['شماره پیگیری', `LN-${(tx.name.length * 7919).toString().slice(0, 8)}`],
-    ['کارمزد', tx.currency === 'IRR' ? 'رایگان' : '۰.۰۰'],
-  ];
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        {rows.map(([label, value]) => (
-          <div key={label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub }}>{label}</span>
-            <span style={{ fontFamily: 'var(--font-en)', fontWeight: 600, fontSize: 13, color: fg }}>{value}</span>
-          </div>
-        ))}
-      </div>
-      <div style={{ display: 'flex', gap: 8 }}>
-        <Button variant="secondary" size="sm" icon="download" style={{ flex: 1 }}>دریافت رسید</Button>
-        <Button variant="secondary" size="sm" icon="share-2" style={{ flex: 1 }}>اشتراک‌گذاری</Button>
-      </div>
-      <Button variant="primary" icon="repeat" fullWidth>تکرار تراکنش</Button>
-    </div>
-  );
-}
 
 export function TransactionCenter({ dark, onBack }) {
   const [search, setSearch] = useState('');
@@ -59,13 +29,13 @@ export function TransactionCenter({ dark, onBack }) {
   }, [walletFilter, search]);
 
   return (
-    <div style={{ background: bg, minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 18, position: 'relative' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+    <div data-name="transaction-center-screen" style={{ background: bg, minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 18, position: 'relative' }}>
+      <div data-name="header-row" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <IconButton icon="chevron-right" dark={dark} onClick={onBack} />
         <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>مرکز تراکنش‌ها</span>
       </div>
 
-      <div style={{
+      <div data-name="search-bar" style={{
         display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', borderRadius: 14,
         background: dark ? 'var(--dark-surface-card)' : 'var(--surface-muted)', border: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-subtle)'}`,
       }}>
@@ -82,7 +52,7 @@ export function TransactionCenter({ dark, onBack }) {
         />
       </div>
 
-      <div style={{ display: 'flex', gap: 8, overflowX: 'auto' }}>
+      <div data-name="wallet-filter-row" style={{ display: 'flex', gap: 8, overflowX: 'auto' }}>
         {WALLET_FILTERS.map(w => (
           <button key={w} onClick={() => setWalletFilter(w)} style={{
             flexShrink: 0, padding: '6px 16px', borderRadius: 999, cursor: 'pointer',
@@ -94,25 +64,25 @@ export function TransactionCenter({ dark, onBack }) {
         ))}
       </div>
 
-      <div style={{ display: 'flex', gap: 8, overflowX: 'auto' }}>
+      <div data-name="date-filter-row" style={{ display: 'flex', gap: 8, overflowX: 'auto' }}>
         {DATE_FILTERS.map(d => (
           <button key={d} onClick={() => setDateFilter(d)} style={{
             flexShrink: 0, padding: '6px 14px', borderRadius: 999, cursor: 'pointer',
             fontFamily: 'var(--font-fa)', fontWeight: 500, fontSize: 11, whiteSpace: 'nowrap',
             border: 'none',
             background: d === dateFilter ? 'var(--lino-green-soft)' : 'transparent',
-            color: d === dateFilter ? 'var(--lino-blue)' : sub,
+            color: d === dateFilter ? (dark ? 'var(--lino-green)' : 'var(--lino-blue)') : sub,
           }}>{d}</button>
         ))}
       </div>
 
-      <div style={{ background: dark ? 'var(--dark-surface-card)' : '#fff', borderRadius: 20, border: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-subtle)'}`, overflow: 'hidden' }}>
+      <div data-name="filtered-transactions-list" style={{ background: dark ? 'var(--dark-surface-card)' : '#fff', borderRadius: 20, border: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-subtle)'}`, overflow: 'hidden' }}>
         {filtered.length === 0 && (
-          <div style={{ padding: 24, textAlign: 'center', fontFamily: 'var(--font-fa)', fontSize: 12, color: sub }}>تراکنشی یافت نشد</div>
+          <div data-name="empty-state" style={{ padding: 24, textAlign: 'center', fontFamily: 'var(--font-fa)', fontSize: 12, color: sub }}>تراکنشی یافت نشد</div>
         )}
         {filtered.map((t, i) => (
-          <div key={i} onClick={() => setSelectedTx(t)}>
-            <TransactionRow {...t} />
+          <div key={i} data-name="transaction-list-item" onClick={() => setSelectedTx(t)}>
+            <TransactionRow {...t} dark={dark} />
           </div>
         ))}
       </div>

@@ -6,13 +6,13 @@ const TABS = [
   { key: 'international', label: 'خدمات بین المللی', icon: 'send' },
   { key: 'investment', label: 'سرمایه گذاری', icon: 'refresh-cw' },
   { key: 'financial', label: 'خدمات مالی', icon: 'list' },
-  { key: 'home', label: 'خانه', icon: 'home' },
+  { key: 'home', label: 'خانه', icon: 'house' },
 ];
 
 /** Bottom navigation — order matches the RTL source (home sits rightmost). */
 export function BottomNav({ active = 'home', dark = false, onChange }) {
   return (
-    <div style={{
+    <div data-name="bottom-nav" style={{
       display: 'flex', flexDirection: 'row-reverse', justifyContent: 'space-between', alignItems: 'center',
       padding: '16px 24px', background: dark ? 'var(--dark-surface-card)' : '#FFFFFF',
       borderTop: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-subtle)'}`,

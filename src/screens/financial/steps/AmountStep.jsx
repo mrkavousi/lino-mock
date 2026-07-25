@@ -14,7 +14,7 @@ export function AmountStep({ dark, amount, setAmount, onConfirm, label = 'مبل
 
   return (
     <>
-      <div style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 14, color: fg }}>{label}</div>
+      <div data-name="amount-label" style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 14, color: fg }}>{label}</div>
       <input
         value={amount}
         onChange={(e) => setAmount(formatDigits(e.target.value))}
@@ -28,10 +28,10 @@ export function AmountStep({ dark, amount, setAmount, onConfirm, label = 'مبل
           fontFamily: 'var(--font-en)', fontWeight: 700, fontSize: 22, textAlign: 'center',
         }}
       />
-      <div style={{ textAlign: 'center', fontFamily: 'var(--font-fa)', fontSize: 12, color: sub }}>
+      <div data-name="amount-preview" style={{ textAlign: 'center', fontFamily: 'var(--font-fa)', fontSize: 12, color: sub }}>
         {amount ? `${amount} تومان` : 'تومان'}{rial ? ` · ${rial}` : ''}
       </div>
-      <div style={{ marginTop: 'auto' }}>
+      <div data-name="amount-footer" style={{ marginTop: 'auto' }}>
         <Button variant="primary" fullWidth disabled={!amount} onClick={onConfirm}>ادامه</Button>
       </div>
     </>

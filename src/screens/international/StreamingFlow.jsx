@@ -39,7 +39,7 @@ export function StreamingFlow({ dark, preset, onExit }) {
 
       {key === 'details' && planObj && (
         <>
-          <div style={{ background: dark ? 'var(--dark-surface-card)' : 'var(--surface-muted)', borderRadius: 20, padding: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div data-name="plan-detail-card" style={{ background: dark ? 'var(--dark-surface-card)' : 'var(--surface-muted)', borderRadius: 20, padding: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
             <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 15, color: fg }}>{planObj.label}</span>
             {[
               ['قیمت ماهانه', `${planObj.monthly.toLocaleString('en-US')} تومان`],
@@ -50,13 +50,13 @@ export function StreamingFlow({ dark, preset, onExit }) {
               ['دانلود روی دستگاه', planObj.download],
               ['تبلیغات', planObj.ads],
             ].map(([l, v]) => (
-              <div key={l} style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div key={l} data-name="plan-detail-row" style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub }}>{l}</span>
                 <span style={{ fontFamily: 'var(--font-en)', fontWeight: 600, fontSize: 13, color: fg }}>{v}</span>
               </div>
             ))}
           </div>
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="plan-details-footer" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth onClick={next}>ادامه</Button>
           </div>
         </>

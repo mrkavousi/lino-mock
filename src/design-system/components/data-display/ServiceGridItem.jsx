@@ -5,12 +5,13 @@ import { Icon } from '../core/Icon.jsx';
 export function ServiceGridItem({ icon, label, dark = false, disabled = false, badge, onClick }) {
   return (
     <div
+      data-name="service-grid-item"
       onClick={disabled ? undefined : onClick}
       style={{
         display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, width: 72,
         opacity: disabled ? 0.4 : 1, cursor: disabled ? 'not-allowed' : 'pointer', position: 'relative',
       }}>
-      <div style={{
+      <div data-name="icon-circle" style={{
         width: 56, height: 56, borderRadius: 18, display: 'flex', alignItems: 'center', justifyContent: 'center',
         background: dark ? '#1E293B' : '#FFFFFF', border: dark ? 'none' : '1px solid var(--border-subtle)',
       }}>

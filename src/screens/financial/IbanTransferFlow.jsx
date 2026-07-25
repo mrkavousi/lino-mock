@@ -47,7 +47,7 @@ function ValidateStep({ dark, ibanDigits, onConfirm }) {
 
   return (
     <>
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, marginTop: 24 }}>
+      <div data-name="iban-validation-result" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, marginTop: 24 }}>
         {loading ? (
           <>
             <Icon name="loader" size={26} color="var(--lino-blue)" />
@@ -55,15 +55,15 @@ function ValidateStep({ dark, ibanDigits, onConfirm }) {
           </>
         ) : (
           <>
-            <div style={{ width: 56, height: 56, borderRadius: 999, background: 'var(--status-success-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Icon name="check-circle" size={24} color="var(--lino-blue)" />
+            <div data-name="validation-success-badge" style={{ width: 56, height: 56, borderRadius: 999, background: 'var(--status-success-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name="circle-check" size={24} color="var(--lino-blue)" />
             </div>
             <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 15, color: fg }}>شبا معتبر است</span>
             <span style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub }}>{bankName}</span>
           </>
         )}
       </div>
-      <div style={{ marginTop: 'auto' }}>
+      <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
         <Button variant="primary" fullWidth disabled={loading} onClick={onConfirm}>ادامه</Button>
       </div>
     </>
@@ -93,9 +93,9 @@ export function IbanTransferFlow({ dark, onExit, variant }) {
     <FlowShell dark={dark} title={title} step={step} steps={sequence.length} onBack={back}>
       {key === 'iban' && (
         <>
-          <div>
-            <div style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub, marginBottom: 8 }}>شماره شبا (IBAN)</div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '14px 16px', borderRadius: 14, border: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-default)'}`, background: dark ? 'var(--dark-surface-card)' : 'var(--surface-muted)' }}>
+          <div data-name="iban-field">
+            <div data-name="iban-field-label" style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub, marginBottom: 8 }}>شماره شبا (IBAN)</div>
+            <div data-name="iban-input-row" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '14px 16px', borderRadius: 14, border: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-default)'}`, background: dark ? 'var(--dark-surface-card)' : 'var(--surface-muted)' }}>
               <span style={{ fontFamily: 'var(--font-en)', fontWeight: 700, fontSize: 16, color: fg }}>IR</span>
               <input
                 value={formatIban(ibanDigits)}
@@ -107,7 +107,7 @@ export function IbanTransferFlow({ dark, onExit, variant }) {
               />
             </div>
           </div>
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth disabled={ibanDigits.length !== IBAN_LENGTH} onClick={next}>ادامه</Button>
           </div>
         </>
@@ -121,7 +121,7 @@ export function IbanTransferFlow({ dark, onExit, variant }) {
 
       {key === 'description' && (
         <>
-          <div style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 14, color: fg }}>بابت (اختیاری)</div>
+          <div data-name="description-label" style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 14, color: fg }}>بابت (اختیاری)</div>
           <input
             value={description}
             onChange={(e) => setDescription(e.target.value.slice(0, 60))}
@@ -133,7 +133,7 @@ export function IbanTransferFlow({ dark, onExit, variant }) {
               fontFamily: 'var(--font-fa)', fontSize: 13,
             }}
           />
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth onClick={next}>ادامه</Button>
           </div>
         </>
@@ -141,14 +141,14 @@ export function IbanTransferFlow({ dark, onExit, variant }) {
 
       {key === 'settlement' && (
         <>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderRadius: 14, background: 'var(--lino-blue-soft)', marginTop: 12 }}>
+          <div data-name="settlement-info-banner" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderRadius: 14, background: 'var(--lino-blue-soft)', marginTop: 12 }}>
             <Icon name="clock" size={18} color="var(--lino-blue)" />
-            <div>
-              <div style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: 'var(--lino-blue)' }}>تسویه پویا</div>
-              <div style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: 'var(--lino-blue)' }}>چرخه بعدی: {nextSettlement()}</div>
+            <div data-name="settlement-info-text">
+              <div data-name="settlement-info-title" style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: 'var(--lino-blue)' }}>تسویه پویا</div>
+              <div data-name="settlement-info-subtitle" style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: 'var(--lino-blue)' }}>چرخه بعدی: {nextSettlement()}</div>
             </div>
           </div>
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth onClick={next}>ادامه</Button>
           </div>
         </>
@@ -159,13 +159,13 @@ export function IbanTransferFlow({ dark, onExit, variant }) {
           {(() => {
             const status = businessHoursStatus();
             return (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderRadius: 14, background: 'var(--lino-blue-soft)', marginTop: 12 }}>
+              <div data-name="business-hours-banner" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderRadius: 14, background: 'var(--lino-blue-soft)', marginTop: 12 }}>
                 <Icon name={status.open ? 'zap' : 'clock'} size={18} color="var(--lino-blue)" />
                 <span style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: 'var(--lino-blue)' }}>{status.text}</span>
               </div>
             );
           })()}
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth onClick={next}>ادامه</Button>
           </div>
         </>

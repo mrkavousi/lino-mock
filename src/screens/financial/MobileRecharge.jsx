@@ -31,8 +31,8 @@ export function MobileRecharge({ dark, preset, onExit }) {
     <FlowShell dark={dark} title="شارژ سیم‌کارت" step={step} steps={STEPS} onBack={back}>
       {step === 0 && (
         <>
-          <div>
-            <div style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub, marginBottom: 8 }}>شماره موبایل</div>
+          <div data-name="phone-number-field">
+            <div data-name="phone-number-label" style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub, marginBottom: 8 }}>شماره موبایل</div>
             <input
               value={phone}
               onChange={(e) => setPhone(e.target.value.replace(/[^0-9]/g, '').slice(0, 11))}
@@ -47,14 +47,14 @@ export function MobileRecharge({ dark, preset, onExit }) {
             />
           </div>
           {phone.length === 11 && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderRadius: 14, background: 'var(--lino-blue-soft)' }}>
+            <div data-name="operator-detected-banner" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderRadius: 14, background: 'var(--lino-blue-soft)' }}>
               <Icon name="smartphone" size={16} color="var(--lino-blue)" />
               <span style={{ fontFamily: 'var(--font-fa)', fontSize: 13, color: 'var(--lino-blue)' }}>
                 {operator ? `اپراتور شناسایی شد: ${operator.name}` : 'اپراتور شناسایی نشد'}
               </span>
             </div>
           )}
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth disabled={phone.length !== 11 || !operator} onClick={() => setStep(1)}>ادامه</Button>
           </div>
         </>
@@ -62,8 +62,8 @@ export function MobileRecharge({ dark, preset, onExit }) {
 
       {step === 1 && (
         <>
-          <div style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 14, color: fg }}>مبلغ شارژ</div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 10 }}>
+          <div data-name="amount-label" style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 14, color: fg }}>مبلغ شارژ</div>
+          <div data-name="amount-options-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 10 }}>
             {AMOUNTS.map(a => (
               <button key={a} onClick={() => setAmount(a)} style={{
                 padding: '18px 0', borderRadius: 16, cursor: 'pointer', textAlign: 'center',
@@ -73,7 +73,7 @@ export function MobileRecharge({ dark, preset, onExit }) {
               }}>{a} تومان</button>
             ))}
           </div>
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth disabled={!amount} onClick={() => setStep(2)}>ادامه</Button>
           </div>
         </>

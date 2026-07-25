@@ -35,7 +35,7 @@ export function BillsFlow({ dark, preset, onExit }) {
   return (
     <FlowShell dark={dark} title="پرداخت قبض" step={step} steps={STEPS} onBack={back}>
       {step === 0 && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 12 }}>
+        <div data-name="bill-type-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 12 }}>
           {BILL_TYPES.map(t => (
             <button key={t.key} onClick={() => { setBillType(t.label); setStep(1); }} style={{
               display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '18px 0', borderRadius: 16, cursor: 'pointer',
@@ -50,8 +50,8 @@ export function BillsFlow({ dark, preset, onExit }) {
 
       {step === 1 && (
         <>
-          <div>
-            <div style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub, marginBottom: 8 }}>شناسه قبض ({billType})</div>
+          <div data-name="bill-id-field">
+            <div data-name="bill-id-label" style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub, marginBottom: 8 }}>شناسه قبض ({billType})</div>
             <input
               value={billId}
               onChange={(e) => setBillId(e.target.value.replace(/[^0-9]/g, ''))}
@@ -65,7 +65,7 @@ export function BillsFlow({ dark, preset, onExit }) {
               }}
             />
           </div>
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth disabled={billId.length < 4} onClick={() => setStep(2)}>ادامه</Button>
           </div>
         </>
@@ -73,11 +73,11 @@ export function BillsFlow({ dark, preset, onExit }) {
 
       {step === 2 && (
         <>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, marginTop: 20 }}>
+          <div data-name="bill-retrieval-loading" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, marginTop: 20 }}>
             <Icon name="loader" size={28} color="var(--lino-blue)" />
             <span style={{ fontFamily: 'var(--font-fa)', fontSize: 13, color: sub }}>در حال دریافت اطلاعات قبض...</span>
           </div>
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth onClick={retrieve}>دریافت قبض</Button>
           </div>
         </>

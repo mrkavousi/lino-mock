@@ -12,14 +12,14 @@ export function PromoBanner({ slides, eyebrow, title, subtitle, actionLabel, onA
   const s = items[index] || items[0];
 
   return (
-    <div>
-      <div style={{
+    <div data-name="promo-banner">
+      <div data-name="banner-slide" style={{
         background: 'var(--lino-green)', borderRadius: 24, padding: 20, minHeight: 160,
         display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 8,
         position: 'relative', overflow: 'hidden', boxSizing: 'border-box',
       }}>
-        <div style={{ position: 'absolute', left: -40, top: -50, width: 160, height: 160, borderRadius: 999, background: 'rgba(255,255,255,0.18)' }} />
-        <div style={{ position: 'absolute', right: -30, bottom: -40, width: 110, height: 110, borderRadius: 999, background: 'rgba(255,255,255,0.16)' }} />
+        <div data-name="decor-circle-top" style={{ position: 'absolute', left: -40, top: -50, width: 160, height: 160, borderRadius: 999, background: 'rgba(255,255,255,0.18)' }} />
+        <div data-name="decor-circle-bottom" style={{ position: 'absolute', right: -30, bottom: -40, width: 110, height: 110, borderRadius: 999, background: 'rgba(255,255,255,0.16)' }} />
         {s.eyebrow && <span style={{ position: 'relative', fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: 'var(--lino-blue)' }}>{s.eyebrow}</span>}
         <span style={{ position: 'relative', fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 20, color: '#0B1220', maxWidth: '80%' }}>{s.title}</span>
         {s.subtitle && <span style={{ position: 'relative', fontFamily: 'var(--font-fa)', fontWeight: 400, fontSize: 14, color: 'rgba(11,18,32,0.65)', maxWidth: '75%' }}>{s.subtitle}</span>}
@@ -32,7 +32,7 @@ export function PromoBanner({ slides, eyebrow, title, subtitle, actionLabel, onA
         )}
       </div>
       {items.length > 1 && (
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginTop: 12 }}>
+        <div data-name="pagination-dots" style={{ display: 'flex', justifyContent: 'center', gap: 6, marginTop: 12 }}>
           {items.map((_, i) => (
             <button key={i} onClick={() => setIndex(i)} aria-label={`slide ${i + 1}`} style={{
               width: i === index ? 20 : 6, height: 6, borderRadius: 999, border: 'none', cursor: 'pointer',

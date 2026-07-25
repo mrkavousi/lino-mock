@@ -30,9 +30,9 @@ function resolveAction(categoryTitle, itemLabel) {
 
 function CategoryBlock({ cat, fg, dark, onAction }) {
   return (
-    <div>
-      <div style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 14, color: fg, marginBottom: 12 }}>{cat.title}</div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', rowGap: 16 }}>
+    <div data-name="category-block">
+      <div data-name="category-title" style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 14, color: fg, marginBottom: 12 }}>{cat.title}</div>
+      <div data-name="category-items-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', rowGap: 16 }}>
         {cat.items.map(it => (
           <ServiceGridItem
             key={it.label}
@@ -60,8 +60,8 @@ export function Financial({ dark, onOpenTransfer, onOpenFlow }) {
   }
 
   return (
-    <div style={{ background: bg, minHeight: '100%', padding: '16px 20px 32px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 22 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+    <div data-name="financial-screen" style={{ background: bg, minHeight: '100%', padding: '16px 20px 32px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 22 }}>
+      <div data-name="header-row" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <IconButton icon="chevron-right" dark={dark} />
         <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>خدمات مالی</span>
       </div>
@@ -70,14 +70,14 @@ export function Financial({ dark, onOpenTransfer, onOpenFlow }) {
 
       <PromoBanner eyebrow="LINO" title="کمپین شارژ رایگان" subtitle="برای مشتریان سطح ۲ به بالا" />
 
-      <div style={{
+      <div data-name="expandable-categories-wrapper" style={{
         display: 'grid',
         gridTemplateRows: expanded ? '1fr' : '0fr',
         opacity: expanded ? 1 : 0,
         overflow: 'hidden',
         transition: 'grid-template-rows 0.4s ease, opacity 0.3s ease',
       }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 22, minHeight: 0 }}>
+        <div data-name="expandable-categories-inner" style={{ display: 'flex', flexDirection: 'column', gap: 22, minHeight: 0 }}>
           {rest.map(cat => <CategoryBlock key={cat.title} cat={cat} fg={fg} dark={dark} onAction={handleAction} />)}
           <PromoBanner eyebrow="LINO" title="بیمه و وام آنلاین" subtitle="بدون نیاز به حضور در شعبه" />
         </div>
@@ -87,7 +87,7 @@ export function Financial({ dark, onOpenTransfer, onOpenFlow }) {
         onClick={() => setExpanded(e => !e)}
         style={{
           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-          background: 'none', border: 'none', color: 'var(--lino-blue)',
+          background: 'none', border: 'none', color: dark ? 'var(--lino-green)' : 'var(--lino-blue)',
           fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, cursor: 'pointer', padding: 8,
         }}
       >

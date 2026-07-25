@@ -12,6 +12,7 @@ import { AISubscriptionsFlow } from '../international/AISubscriptionsFlow.jsx';
 import { GiftCardsFlow } from '../international/GiftCardsFlow.jsx';
 import { StreamingFlow } from '../international/StreamingFlow.jsx';
 import { ESIMFlow } from '../international/ESIMFlow.jsx';
+import { CurrencyTransferFlow } from '../international/CurrencyTransferFlow.jsx';
 
 const FLOWS = {
   internet: InternetPackages,
@@ -29,11 +30,12 @@ const FLOWS = {
   giftCards: GiftCardsFlow,
   streaming: StreamingFlow,
   esim: ESIMFlow,
+  currencyTransfer: CurrencyTransferFlow,
 };
 
 /** Dispatches to the Financial Services flow matching `flow.key`, per the roadmap's per-service navigation. */
-export function FlowRouter({ flow, dark, onExit }) {
+export function FlowRouter({ flow, dark, onExit, onPurchase }) {
   const Component = FLOWS[flow.key];
   if (!Component) return null;
-  return <Component dark={dark} preset={flow.preset} onExit={onExit} />;
+  return <Component dark={dark} preset={flow.preset} onExit={onExit} onPurchase={onPurchase} />;
 }

@@ -7,7 +7,7 @@ import { ReceiptStep } from './steps/ReceiptStep.jsx';
 
 const SERVICES = [
   { key: 'violations', icon: 'car', label: 'خلافی خودرو' },
-  { key: 'toll', icon: 'road', label: 'عوارض آزادراهی' },
+  { key: 'toll', icon: 'route', label: 'عوارض آزادراهی' },
   { key: 'traffic', icon: 'map', label: 'طرح ترافیک' },
   { key: 'annual', icon: 'file-text', label: 'عوارض سالیانه' },
 ];
@@ -35,7 +35,7 @@ export function CarServicesFlow({ dark, preset, onExit }) {
   return (
     <FlowShell dark={dark} title="خدمات خودرو" step={step} steps={STEPS} onBack={back}>
       {step === 0 && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 12 }}>
+        <div data-name="service-type-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 12 }}>
           {SERVICES.map(s => (
             <button key={s.key} onClick={() => { setService(s.label); setStep(1); }} style={{
               display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '18px 0', borderRadius: 16, cursor: 'pointer',
@@ -50,8 +50,8 @@ export function CarServicesFlow({ dark, preset, onExit }) {
 
       {step === 1 && (
         <>
-          <div>
-            <div style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub, marginBottom: 8 }}>شماره پلاک ({service})</div>
+          <div data-name="plate-number-field">
+            <div data-name="plate-number-label" style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub, marginBottom: 8 }}>شماره پلاک ({service})</div>
             <input
               value={plate}
               onChange={(e) => setPlate(e.target.value.slice(0, 10))}
@@ -65,7 +65,7 @@ export function CarServicesFlow({ dark, preset, onExit }) {
               }}
             />
           </div>
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth disabled={plate.length < 4} onClick={() => setStep(2)}>ادامه</Button>
           </div>
         </>
@@ -73,11 +73,11 @@ export function CarServicesFlow({ dark, preset, onExit }) {
 
       {step === 2 && (
         <>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, marginTop: 20 }}>
+          <div data-name="vehicle-inquiry-loading" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, marginTop: 20 }}>
             <Icon name="loader" size={28} color="var(--lino-blue)" />
             <span style={{ fontFamily: 'var(--font-fa)', fontSize: 13, color: sub }}>در حال استعلام خودرو...</span>
           </div>
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth onClick={retrieve}>استعلام</Button>
           </div>
         </>

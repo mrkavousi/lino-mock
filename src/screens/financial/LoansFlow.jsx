@@ -74,16 +74,16 @@ export function LoansFlow({ dark, preset, onExit }) {
   return (
     <FlowShell dark={dark} title="وام" step={step} steps={STEPS} onBack={back}>
       {step === 0 && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div data-name="loan-plans-list" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {PLANS.map(p => (
             <button key={p.id} onClick={() => { setPlan(p); setStep(1); }} style={{
               display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', borderRadius: 16, cursor: 'pointer',
               border: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-default)'}`, background: 'transparent', textAlign: 'right',
             }}>
               <Icon name="chevron-left" size={16} color={sub} />
-              <div>
-                <div style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: fg }}>{p.title}</div>
-                <div style={{ fontFamily: 'var(--font-en)', fontSize: 11, color: sub }}>{p.amount} تومان · {p.duration}</div>
+              <div data-name="loan-plan-info">
+                <div data-name="loan-plan-title" style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: fg }}>{p.title}</div>
+                <div data-name="loan-plan-amount" style={{ fontFamily: 'var(--font-en)', fontSize: 11, color: sub }}>{p.amount} تومان · {p.duration}</div>
               </div>
             </button>
           ))}
@@ -92,16 +92,16 @@ export function LoansFlow({ dark, preset, onExit }) {
 
       {step === 1 && plan && (
         <>
-          <div style={{ background: dark ? 'var(--dark-surface-card)' : 'var(--surface-muted)', borderRadius: 20, padding: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div data-name="loan-plan-detail-card" style={{ background: dark ? 'var(--dark-surface-card)' : 'var(--surface-muted)', borderRadius: 20, padding: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
             <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 15, color: fg }}>{plan.title}</span>
             {[['سقف تسهیلات', `${plan.amount} تومان`], ['نرخ سود', plan.rate], ['مدت بازپرداخت', plan.duration]].map(([l, v]) => (
-              <div key={l} style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div key={l} data-name="loan-plan-detail-row" style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub }}>{l}</span>
                 <span style={{ fontFamily: 'var(--font-en)', fontWeight: 600, fontSize: 13, color: fg }}>{v}</span>
               </div>
             ))}
           </div>
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth onClick={() => setStep(2)}>درخواست وام</Button>
           </div>
         </>
@@ -119,7 +119,7 @@ export function LoansFlow({ dark, preset, onExit }) {
 
       {step === 3 && (
         <>
-          <div style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 14, color: fg }}>مدارک لازم</div>
+          <div data-name="docs-heading" style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 14, color: fg }}>مدارک لازم</div>
           {DOCS.map(d => {
             const done = uploaded.includes(d);
             return (
@@ -128,12 +128,12 @@ export function LoansFlow({ dark, preset, onExit }) {
                 border: `1px solid ${done ? 'var(--lino-blue)' : (dark ? 'var(--dark-border)' : 'var(--border-default)')}`,
                 background: done ? 'var(--lino-blue-soft)' : 'transparent',
               }}>
-                <Icon name={done ? 'check-circle' : 'upload'} size={18} color={done ? 'var(--lino-blue)' : sub} />
+                <Icon name={done ? 'circle-check' : 'upload'} size={18} color={done ? 'var(--lino-blue)' : sub} />
                 <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: fg }}>{d}</span>
               </button>
             );
           })}
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth disabled={uploaded.length < DOCS.length} onClick={() => setStep(4)}>ارسال مدارک</Button>
           </div>
         </>
@@ -141,12 +141,12 @@ export function LoansFlow({ dark, preset, onExit }) {
 
       {step === 4 && (
         <>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, marginTop: 24, textAlign: 'center' }}>
+          <div data-name="approval-waiting-info" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, marginTop: 24, textAlign: 'center' }}>
             <Icon name="clock" size={30} color="var(--lino-blue)" />
             <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 15, color: fg }}>در انتظار تأیید اعتبارسنجی</span>
             <span style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub }}>معمولاً کمتر از ۲۴ ساعت زمان می‌برد</span>
           </div>
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth onClick={() => setStep(5)}>مشاهده وضعیت (شبیه‌سازی تأیید)</Button>
           </div>
         </>
@@ -154,19 +154,19 @@ export function LoansFlow({ dark, preset, onExit }) {
 
       {step === 5 && (
         <>
-          <div style={{ background: 'linear-gradient(135deg,var(--lino-blue),var(--lino-blue-2))', borderRadius: 20, padding: 18, color: '#fff' }}>
-            <div style={{ fontFamily: 'var(--font-fa)', fontSize: 12, opacity: 0.8 }}>مبلغ وام</div>
-            <div style={{ fontFamily: 'var(--font-en)', fontWeight: 700, fontSize: 22, marginTop: 4 }}>{DASHBOARD.amount} تومان</div>
+          <div data-name="loan-amount-card" style={{ background: 'linear-gradient(135deg,var(--lino-blue),var(--lino-blue-2))', borderRadius: 20, padding: 18, color: '#fff' }}>
+            <div data-name="loan-amount-label" style={{ fontFamily: 'var(--font-fa)', fontSize: 12, opacity: 0.8 }}>مبلغ وام</div>
+            <div data-name="loan-amount-value" style={{ fontFamily: 'var(--font-en)', fontWeight: 700, fontSize: 22, marginTop: 4 }}>{DASHBOARD.amount} تومان</div>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div data-name="loan-dashboard-list" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {[['قسط جاری', DASHBOARD.installment], ['مانده بدهی', DASHBOARD.outstanding], ['شماره پرونده', DASHBOARD.caseNumber], ['سررسید بعدی', DASHBOARD.nextDue]].map(([l, v]) => (
-              <div key={l} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 2px', borderBottom: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-subtle)'}` }}>
+              <div key={l} data-name="loan-dashboard-row" style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 2px', borderBottom: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-subtle)'}` }}>
                 <span style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub }}>{l}</span>
                 <span style={{ fontFamily: 'var(--font-en)', fontWeight: 600, fontSize: 13, color: fg }}>{v}</span>
               </div>
             ))}
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 'auto' }}>
+          <div data-name="loan-actions-wrap" style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 'auto' }}>
             <Button variant="primary" fullWidth onClick={() => startPay('پرداخت قسط جاری', DASHBOARD.installment)}>پرداخت قسط جاری</Button>
             <Button variant="secondary" fullWidth onClick={() => startPay('تسویه مانده بدهی', DASHBOARD.outstanding)}>تسویه مانده بدهی</Button>
             <Button variant="secondary" fullWidth onClick={() => startPay('پرداخت مبلغ دلخواه', '۱,۰۰۰,۰۰۰')}>پرداخت مبلغ دلخواه</Button>

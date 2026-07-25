@@ -39,7 +39,7 @@ function InquiryStep({ dark, bank, onConfirm }) {
 
   return (
     <>
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, marginTop: 24 }}>
+      <div data-name="card-inquiry-result" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, marginTop: 24 }}>
         {loading ? (
           <>
             <Icon name="loader" size={26} color="var(--lino-blue)" />
@@ -47,7 +47,7 @@ function InquiryStep({ dark, bank, onConfirm }) {
           </>
         ) : (
           <>
-            <div style={{ width: 56, height: 56, borderRadius: 999, background: 'var(--lino-blue-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div data-name="inquiry-avatar-badge" style={{ width: 56, height: 56, borderRadius: 999, background: 'var(--lino-blue-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Icon name="user-check" size={24} color="var(--lino-blue)" />
             </div>
             <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 15, color: fg }}>{name}</span>
@@ -55,7 +55,7 @@ function InquiryStep({ dark, bank, onConfirm }) {
           </>
         )}
       </div>
-      <div style={{ marginTop: 'auto' }}>
+      <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
         <Button variant="primary" fullWidth disabled={loading} onClick={() => onConfirm(name)}>تأیید دریافت‌کننده</Button>
       </div>
     </>
@@ -89,20 +89,20 @@ export function CardToCardFlow({ dark, onExit }) {
       {step === 0 && (
         <>
           {recentCardRecipients.length > 0 && (
-            <div>
-              <div style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: fg, marginBottom: 10 }}>دریافت‌کنندگان اخیر</div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div data-name="recent-recipients-section">
+              <div data-name="recent-recipients-heading" style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: fg, marginBottom: 10 }}>دریافت‌کنندگان اخیر</div>
+              <div data-name="recent-recipients-list" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {recentCardRecipients.map(r => (
                   <button key={r.last4} onClick={() => pickRecent(r)} style={{
                     display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', borderRadius: 16, cursor: 'pointer',
                     border: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-default)'}`, background: 'transparent', textAlign: 'right',
                   }}>
-                    <div style={{ width: 36, height: 36, borderRadius: 999, background: 'var(--lino-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <div data-name="recent-recipient-avatar" style={{ width: 36, height: 36, borderRadius: 999, background: 'var(--lino-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                       <Icon name="credit-card" size={16} color="#fff" />
                     </div>
-                    <div style={{ flex: 1 }}>
-                      <div style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: fg }}>{r.name}</div>
-                      <div style={{ fontFamily: 'var(--font-en)', fontSize: 11, color: sub }}>{r.bank} · •••• {r.last4}</div>
+                    <div data-name="recent-recipient-info" style={{ flex: 1 }}>
+                      <div data-name="recent-recipient-name" style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: fg }}>{r.name}</div>
+                      <div data-name="recent-recipient-bank" style={{ fontFamily: 'var(--font-en)', fontSize: 11, color: sub }}>{r.bank} · •••• {r.last4}</div>
                     </div>
                     <Icon name="chevron-left" size={14} color={sub} />
                   </button>
@@ -110,7 +110,7 @@ export function CardToCardFlow({ dark, onExit }) {
               </div>
             </div>
           )}
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth icon="plus" onClick={() => { setViaRecent(false); setStep(1); }}>انتقال جدید</Button>
           </div>
         </>
@@ -118,8 +118,8 @@ export function CardToCardFlow({ dark, onExit }) {
 
       {step === 1 && (
         <>
-          <div>
-            <div style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub, marginBottom: 8 }}>شماره کارت مقصد</div>
+          <div data-name="card-number-field">
+            <div data-name="card-number-label" style={{ fontFamily: 'var(--font-fa)', fontSize: 12, color: sub, marginBottom: 8 }}>شماره کارت مقصد</div>
             <input
               value={formatCard(cardDigits)}
               onChange={(e) => setCardDigits(e.target.value.replace(/[^0-9]/g, '').slice(0, 16))}
@@ -135,14 +135,14 @@ export function CardToCardFlow({ dark, onExit }) {
             />
           </div>
           {cardDigits.length >= 4 && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderRadius: 14, background: 'var(--lino-blue-soft)' }}>
+            <div data-name="bank-detected-banner" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderRadius: 14, background: 'var(--lino-blue-soft)' }}>
               <Icon name="landmark" size={16} color="var(--lino-blue)" />
               <span style={{ fontFamily: 'var(--font-fa)', fontSize: 13, color: 'var(--lino-blue)' }}>
                 {bank ? `بانک شناسایی شد: ${bank.name}` : 'بانک شناسایی نشد'}
               </span>
             </div>
           )}
-          <div style={{ marginTop: 'auto' }}>
+          <div data-name="continue-button-wrap" style={{ marginTop: 'auto' }}>
             <Button variant="primary" fullWidth disabled={cardDigits.length !== 16} onClick={() => setStep(2)}>ادامه</Button>
           </div>
         </>

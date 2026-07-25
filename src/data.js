@@ -28,14 +28,22 @@ export const transactionsByCurrency = {
   ],
   TRY: [
     { icon: 'coffee', name: 'Migros', date: 'Bugün, 12:10', amount: '340 TRY', negative: true, status: 'done' },
-    { icon: 'home', name: 'Kira', date: 'Dün, 09:00', amount: '9,500 TRY', negative: true, status: 'done' },
+    { icon: 'house', name: 'Kira', date: 'Dün, 09:00', amount: '9,500 TRY', negative: true, status: 'done' },
   ],
 };
 
 export const wallets = [
-  { currency: 'IRR', balance: '10,000,000', last4: '4291', expires: '12/28' },
-  { currency: 'USD', balance: '1,250', last4: '7742', expires: '05/27' },
-  { currency: 'TRY', balance: '3,400', last4: '1180', expires: '09/29' },
+  { currency: 'IRR', balance: '10,000,000', last4: '4291', cardNumber: '6104 3378 0021 4291', holder: 'محمد هادی برکت', iban: 'IR12 0170 0000 0012 3456 7890 01', expiry: '08/27' },
+  { currency: 'USD', balance: '1,250', last4: '7742', cardNumber: '4532 8890 1147 7742', holder: 'MOHAMMAD H. BARAKAT', iban: 'IR45 0170 0000 0098 7654 3210 09', expiry: '11/28' },
+  { currency: 'TRY', balance: '3,400', last4: '1180', cardNumber: '5412 7734 9902 1180', holder: 'MOHAMMAD H. BARAKAT', iban: 'IR78 0170 0000 0055 4433 2211 07', expiry: '03/27' },
+];
+
+export const initialNotifications = [
+  { id: 1, icon: 'send', title: 'انتقال موفق', body: 'مبلغ ۵,۰۰۰,۰۰۰ تومان به علی پرویز منتقل شد.', time: '۲ ساعت پیش', read: false },
+  { id: 2, icon: 'shield-check', title: 'ورود جدید به حساب', body: 'ورود جدید از یک دستگاه ناشناس شناسایی شد.', time: 'دیروز', read: false },
+  { id: 3, icon: 'gift', title: 'پیشنهاد ویژه', body: 'کد تخفیف ۱۰٪ برای خدمات بین‌المللی فعال شد.', time: '۲ روز پیش', read: false },
+  { id: 4, icon: 'banknote', title: 'واریز به حساب', body: 'مبلغ ۴۵,۰۰۰,۰۰۰ تومان به حساب شما واریز شد.', time: '۳ روز پیش', read: true },
+  { id: 5, icon: 'triangle-alert', title: 'یادآوری قبض', body: 'قبض برق شما تا ۳ روز دیگر سررسید می‌شود.', time: 'هفته گذشته', read: true },
 ];
 
 export const financialCategories = [
@@ -58,7 +66,7 @@ export const financialCategories = [
     { icon: 'file-plus', label: 'درخواست وام' }, { icon: 'credit-card', label: 'پرداخت اقساط' },
     { icon: 'gauge', label: 'رتبه اعتباری' }, { icon: 'history', label: 'سوابق وام' } ] },
   { title: 'خدمات خودرو', items: [
-    { icon: 'car', label: 'خلافی خودرو' }, { icon: 'road', label: 'عوارض آزادراهی' },
+    { icon: 'car', label: 'خلافی خودرو' }, { icon: 'route', label: 'عوارض آزادراهی' },
     { icon: 'map', label: 'طرح ترافیک' }, { icon: 'file-text', label: 'عوارض سالیانه' } ] },
 ];
 

@@ -10,12 +10,32 @@ html, body {
   height: 100dvh;
 }
 
-.lino-scroll {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+/* Hide every native scrollbar app-wide (wallet carousel, horizontal lists,
+   bottom sheets, modals, transaction lists, service grids, ...) without
+   touching `overflow`/`overflow-x`/`overflow-y` on any element, so wheel,
+   touchpad, touch, and keyboard scrolling all keep working as-is. These
+   properties only hide the scrollbar's own box — they never reserve then
+   reclaim space — so there is no layout shift when it disappears. */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* legacy Edge/IE */
 }
-.lino-scroll::-webkit-scrollbar {
-  display: none;
+*::-webkit-scrollbar {
+  display: none; /* Chrome/Safari/Chromium Edge */
   width: 0;
   height: 0;
+}
+
+/* Receipt screen micro-animations (success icon scale-in, card slide-up, fade+stagger) */
+@keyframes lino-scale-in {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes lino-slide-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes lino-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
