@@ -2,6 +2,7 @@
 @import url("./tokens/colors.css");
 @import url("./tokens/typography.css");
 @import url("./tokens/spacing.css");
+@import url("./tokens/motion.css");
 
 @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap');
 
@@ -10,3 +11,15 @@ body{margin:0;background:var(--surface-page);color:var(--text-body);font-family:
 a{color:var(--lino-blue)}
 a:hover{color:var(--lino-blue-2)}
 [dir="rtl"]{font-family:var(--font-fa)}
+
+/* Respect users who prefer reduced motion — banking apps must be accessible. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

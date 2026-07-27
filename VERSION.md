@@ -82,19 +82,33 @@ for a genuinely new step type.
 
 `src/design-system/index.js` re-exports everything; import from there, not
 from individual component files. Components are split into `core/`
-(Button, Card, Icon, IconButton, BottomSheet), `data-display/` (WalletCard,
-TransactionRow, ContactAvatar, ServiceGridItem, SectionHeader, BentoTile),
-`feedback/` (StatusBadge, ProgressBar), `navigation/` (BottomNav), and
-`marketing/` (PromoBanner).
+(Button, Card, Icon, IconButton, BottomSheet, CenteredModal, Switch),
+`data-display/` (WalletCard, WalletCarousel, TransactionRow, ContactAvatar,
+ServiceGridItem, SectionHeader, BentoTile, ReceiptCard), `feedback/`
+(StatusBadge, ProgressBar), `navigation/` (BottomNav), and `marketing/`
+(PromoBanner).
 
-Tokens live in `src/design-system/tokens/colors.css` (also spacing.css,
-typography.css). Key brand tokens: `--lino-blue` (#064789), `--lino-blue-2`
-(#043057, darker end used for card gradients/dark surfaces), `--lino-green`
-(#B7DD00, primary accent/CTA color — also used in dark mode wherever
-`--lino-blue` text would have poor contrast), plus light/dark neutral pairs
-(`--surface-*` / `--dark-surface-*`, `--text-*` / dark equivalents) and
-semantic status tokens (`--status-success/-bg`, `--status-pending/-bg`,
-`--status-error/-bg/-dark`).
+Tokens live in `src/design-system/tokens/colors.css` (also `spacing.css`,
+`typography.css`, `motion.css`). Key brand tokens: `--lino-blue` (#064789),
+`--lino-blue-2` (#043057, darker end used for card gradients/dark
+surfaces), `--lino-green` (#B7DD00, primary accent/CTA color — also used
+in dark mode wherever `--lino-blue` text would have poor contrast), plus
+light/dark neutral pairs (`--surface-*` / `--dark-surface-*`, `--text-*` /
+dark equivalents) and semantic status tokens (`--status-success/-bg`,
+`--status-pending/-bg`, `--status-error/-bg/-dark`).
+
+**Motion system** (`tokens/motion.css`): banking-grade duration scale
+(`--motion-instant`/`fast`/`base`/`slow`/`slower`/`spring` = 80/160/240/360/520/620
+ms) and easing curves (`--ease-out`, `--ease-spring` overshoot,
+`--ease-spring-2` premium no-overshoot, `--ease-soft`). Use these instead
+of raw `ms` / `cubic-bezier(...)` everywhere. Shadow tokens
+(`--shadow-card-rest/-hover/-press/-wallet`) define the soft-minimal look;
+honor `prefers-reduced-motion` to disable animations for accessibility
+(`base.css` already adds the global rule).
+
+**Per-currency card gradients** (`--lino-card-irr/-usd/-try/-gold/-silver`)
+are 3-stop subtle gradients (never solid blocks) used by `WalletCard` and
+preserved when adding a new currency.
 
 **Dark mode convention**: components take a `dark` boolean prop and choose
 colors manually per-instance (no CSS `prefers-color-scheme` / class-based
@@ -120,18 +134,28 @@ Do not reintroduce visible scrollbars; if a list needs a scroll-position
 affordance, use a dot/pagination indicator pattern like the wallet carousel
 (see `Home.jsx`) rather than a native scrollbar.
 
-### Wallet carousel (Home screen)
+### Wallet carousel (Home screen + Cards screen)
 
-`src/screens/Home.jsx`'s wallet card is a horizontally snap-scrolling
-carousel (`scrollSnapType: 'x mandatory'`) across `wallets` (IRR/USD/TRY from
-`src/data.js`), synced with an external 3-dot indicator (tap-to-navigate,
-swipe-updates-active-dot via `onScroll` + nearest-card math). The Quick
-Actions row (Transfer / Exchange / Transactions) and the dot indicator now
-live *inside* the same rounded card block as the `WalletCard`, sharing its
-`--lino-blue-2` background, so the whole thing reads as one seamless credit
-card with action buttons beneath it — not three stacked pieces. If you touch
-this again: keep the wrapper, dots, and quick-actions row on the same
-background color, or the seam will reappear.
+Both Home (`src/screens/Home.jsx`) and Cards (`src/screens/Cards.jsx`) use
+the same shared `src/design-system/components/data-display/WalletCarousel.jsx`
+component to render a horizontally snap-scrolling stack of
+`WalletCard`s across all `wallets` (IRR/USD/TRY/GOLD/SILVER from
+`src/data.js`). The carousel implements the Wise/Monzo-style stacked-depth
+pattern: the active card is centered at full scale, adjacent cards are
+scaled down + faded + vertically offset to suggest depth, and a "ghost
+stack" of cards sits behind the active one as a soft visual cue. A
+spring-eased dot indicator below the carousel expands + gains a soft shadow
+on the active dot. A new `renderItem` prop lets each consumer inject its
+own per-card content (the Home carousel masks inactive balances; the Cards
+carousel passes frozen + alias metadata from `allCardSettings`).
+
+The Quick Actions row (Transfer / Exchange / Share Account) lives
+*outside* the carousel, on the soft `--surface-soft` page background, as
+a 3-column grid of press-spring tiles.
+
+If you touch the carousel again: don't hand-roll a new scroller — extend
+`WalletCarousel` props instead, so the depth/spring behavior stays
+consistent across screens.
 
 ## Screens inventory
 

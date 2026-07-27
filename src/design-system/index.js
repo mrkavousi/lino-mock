@@ -9,6 +9,7 @@ export { StatusBadge } from './components/feedback/StatusBadge.jsx';
 export { ProgressBar } from './components/feedback/ProgressBar.jsx';
 export { BottomNav } from './components/navigation/BottomNav.jsx';
 export { WalletCard } from './components/data-display/WalletCard.jsx';
+export { WalletCarousel } from './components/data-display/WalletCarousel.jsx';
 export { ReceiptCard } from './components/data-display/ReceiptCard.jsx';
 export { TransactionRow } from './components/data-display/TransactionRow.jsx';
 export { ServiceGridItem } from './components/data-display/ServiceGridItem.jsx';

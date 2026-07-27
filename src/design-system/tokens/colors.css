@@ -43,4 +43,17 @@
 /* Shadows (flat brand — soft & shallow only) */
 --shadow-card:0px 32px 80px 0px rgba(6,71,137,0.18),0px 8px 24px 0px rgba(6,71,137,0.08);
 --shadow-sm:0 1px 2px rgba(18,24,38,0.05);
+
+/* Soft-minimal wallet card per-currency gradients
+   (subtle 2-stop gradients — never busy, never garish) */
+--lino-card-irr: linear-gradient(135deg, #0A5A9E 0%, #064789 55%, #043057 100%);
+--lino-card-usd: linear-gradient(135deg, #1B3B6B 0%, #0F2A4D 60%, #061A33 100%);
+--lino-card-try: linear-gradient(135deg, #1573C6 0%, #0A5A9E 55%, #043057 100%);
+--lino-card-gold: linear-gradient(135deg, #C4A35A 0%, #9B7E2D 60%, #6B5418 100%);
+--lino-card-silver: linear-gradient(135deg, #8590A3 0%, #5F6878 60%, #3D4554 100%);
+
+/* Soft-minimal text tokens (used in dark surfaces) */
+--text-on-blue-primary:   #FFFFFF;
+--text-on-blue-secondary: rgba(255, 255, 255, 0.78);
+--text-on-blue-tertiary:  rgba(255, 255, 255, 0.55);
 }

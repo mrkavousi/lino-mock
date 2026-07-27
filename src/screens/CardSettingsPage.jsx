@@ -47,7 +47,7 @@ export function CardSettingsPage({ dark, wallet, settings = {}, onUpdateSettings
   const [copied, setCopied] = useState(false);
 
   const fg = dark ? '#FFFFFF' : '#000000';
-  const bg = dark ? 'var(--dark-surface-page)' : 'var(--surface-page)';
+  const bg = dark ? 'var(--dark-surface-page)' : 'var(--surface-soft)';
   const cardBg = dark ? 'var(--dark-surface-card)' : '#FFFFFF';
   const border = dark ? 'var(--dark-border)' : 'var(--border-subtle)';
 
@@ -81,6 +81,8 @@ export function CardSettingsPage({ dark, wallet, settings = {}, onUpdateSettings
   const rowStyle = {
     background: cardBg, border: `1px solid ${border}`, borderRadius: 16, padding: 14,
     display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12,
+    boxShadow: 'var(--shadow-card-rest)',
+    transition: 'box-shadow var(--motion-base) var(--ease-out), transform var(--motion-fast) var(--ease-spring-2)',
   };
   const rowTextStyle = { fontWeight: 700, fontSize: 13, color: fg, fontFamily: 'var(--font-fa)' };
   const rowSubTextStyle = { fontSize: 11, color: fg, fontFamily: 'var(--font-fa)', marginTop: 2 };

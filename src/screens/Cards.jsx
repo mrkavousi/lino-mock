@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import { WalletCard, TransactionRow, SectionHeader, Button, Icon, BottomSheet, CenteredModal } from '../design-system/index.js';
+import React, { useState } from 'react';
+import { WalletCard, WalletCarousel, TransactionRow, SectionHeader, Button, Icon, BottomSheet, CenteredModal } from '../design-system/index.js';
 import { wallets, transactionsByCurrency } from '../data.js';
 import { ReceiptPage } from './ReceiptPage.jsx';
 
@@ -17,9 +17,8 @@ export function Cards({ dark, walletIndex = 0, setWalletIndex, onOpenTransfer, c
   const settings = (allCardSettings && allCardSettings[wallet.currency]) || {};
   const displayWallet = showBalance ? wallet : { ...wallet, balance: '•••••••' };
   const txs = transactionsByCurrency[wallet.currency] || [];
-  const cardRefs = useRef([]);
 
-  const bg = dark ? 'var(--dark-surface-page)' : 'var(--surface-page)';
+  const bg = dark ? 'var(--dark-surface-page)' : 'var(--surface-soft)';
   const fg = dark ? '#FFFFFF' : '#000000';
   const fgSec = dark ? '#FFFFFF' : '#000000';
   const cardBg = dark ? 'var(--dark-surface-card)' : '#FFFFFF';
@@ -27,16 +26,6 @@ export function Cards({ dark, walletIndex = 0, setWalletIndex, onOpenTransfer, c
 
   function goToWallet(i) {
     if (setWalletIndex) setWalletIndex(i);
-    cardRefs.current[i]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  }
-
-  function handleCarouselScroll(e) {
-    const el = e.currentTarget;
-    const cardWidth = el.firstElementChild ? el.firstElementChild.clientWidth : el.clientWidth * 0.84;
-    const idx = Math.round(Math.abs(el.scrollLeft) / (cardWidth + 14));
-    if (idx >= 0 && idx < wallets.length && setWalletIndex && idx !== walletIndex) {
-      setWalletIndex(idx);
-    }
   }
 
   function handleRequestNewCard() {
@@ -88,74 +77,45 @@ export function Cards({ dark, walletIndex = 0, setWalletIndex, onOpenTransfer, c
         </Button>
       </div>
 
-      {/* Cards Carousel (Peeking Effect: Adjacent cards visible at corners) */}
+      {/* Cards Carousel — new stacked-depth WalletCarousel */}
       <div data-name="cards-carousel-container" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ fontSize: 12, fontWeight: 600, color: fgSec, fontFamily: 'var(--font-fa)' }}>
             انتخاب کارت ({walletIndex + 1} از {wallets.length})
           </span>
           {settings.alias && (
-            <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--lino-blue)', background: dark ? 'var(--lino-blue-soft-2)' : 'var(--lino-blue-soft)', padding: '2px 8px', borderRadius: 8 }}>
+            <span style={{
+              fontSize: 11, fontWeight: 700, color: 'var(--lino-blue)',
+              background: dark ? 'var(--lino-blue-soft-2)' : 'var(--lino-blue-soft)',
+              padding: '3px 10px', borderRadius: 999,
+              fontFamily: 'var(--font-fa)',
+            }}>
               {settings.alias}
             </span>
           )}
         </div>
 
-        {/* Outer container with edge-to-edge overflow */}
-        <div style={{ margin: '0 -20px', overflow: 'hidden' }}>
-          <div
-            onScroll={handleCarouselScroll}
-            style={{
-              display: 'flex', gap: 14, overflowX: 'auto',
-              scrollSnapType: 'x mandatory', WebkitOverflowScrolling: 'touch',
-              padding: '8px 28px 14px',
-            }}
-          >
-            {wallets.map((w, i) => {
-              const cardSet = allCardSettings[w.currency] || {};
-              return (
-                <div
-                  key={w.currency}
-                  ref={(el) => { cardRefs.current[i] = el; }}
-                  onClick={() => goToWallet(i)}
-                  style={{
-                    minWidth: '84%', maxWidth: '84%', flexShrink: 0,
-                    scrollSnapAlign: 'center', scrollSnapStop: 'always', cursor: 'pointer',
-                    transition: 'transform 200ms ease',
-                    transform: i === walletIndex ? 'scale(1)' : 'scale(0.96)',
-                    opacity: i === walletIndex ? 1 : 0.85,
-                  }}
-                >
-                  <WalletCard
-                    {...(i === walletIndex ? displayWallet : w)}
-                    type="card"
-                    showBalance={showBalance}
-                    onToggleBalance={() => setShowBalance(v => !v)}
-                    onOpenSettings={onOpenCardSettings}
-                    isFrozen={cardSet.isFrozen}
-                    alias={cardSet.alias}
-                  />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Carousel Dots */}
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 6 }}>
-          {wallets.map((w, i) => (
-            <button
-              key={w.currency}
-              onClick={() => goToWallet(i)}
-              aria-label={w.currency}
-              style={{
-                width: i === walletIndex ? 22 : 8, height: 8, borderRadius: 999, border: 'none', padding: 0, cursor: 'pointer',
-                background: i === walletIndex ? (dark ? 'var(--lino-green)' : 'var(--lino-blue)') : (dark ? 'var(--dark-border)' : 'var(--border-default)'),
-                transition: 'all 250ms ease',
-              }}
-            />
-          ))}
-        </div>
+        <WalletCarousel
+          items={wallets}
+          active={walletIndex}
+          onActiveChange={goToWallet}
+          dark={dark}
+          ariaLabel="cards-carousel"
+          renderItem={(w, i, isActive) => {
+            const cardSet = allCardSettings[w.currency] || {};
+            return (
+              <WalletCard
+                {...(isActive ? displayWallet : w)}
+                type="card"
+                showBalance={showBalance}
+                onToggleBalance={() => setShowBalance(v => !v)}
+                onOpenSettings={onOpenCardSettings}
+                isFrozen={cardSet.isFrozen}
+                alias={cardSet.alias}
+              />
+            );
+          }}
+        />
       </div>
 
       {/* Quick Action Grid */}

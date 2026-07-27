@@ -28,7 +28,7 @@ export function CurrencyExchange({ dark, onBack }) {
   const [swapSuccess, setSwapSuccess] = useState(false);
   const [txDetails, setTxDetails] = useState(null);
 
-  const bg = dark ? 'var(--dark-surface-page)' : '#F8FAFC';
+  const bg = dark ? 'var(--dark-surface-page)' : 'var(--surface-soft)';
   const fg = dark ? '#FFFFFF' : '#000000';
   const fgSec = dark ? '#FFFFFF' : '#000000';
   const cardBg = dark ? 'var(--dark-surface-card)' : '#FFFFFF';

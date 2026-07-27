@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { WalletCard, TransactionRow, SectionHeader, IconButton, Button, Icon } from '../design-system/index.js';
+import React, { useState } from 'react';
+import { WalletCard, WalletCarousel, TransactionRow, SectionHeader, IconButton, Button, Icon } from '../design-system/index.js';
 import { transactionsByCurrency, wallets, initialNotifications } from '../data.js';
 import { ReceiptPage } from './ReceiptPage.jsx';
 import { ShareAccountModal } from './ShareAccountModal.jsx';
@@ -14,36 +14,6 @@ const WALLET_CURRENCY_LABELS = {
   SILVER: 'کیف پول نقره',
 };
 
-/** Compact banking-style quick-access tile (Revolut/Wise/Monzo-like): square-ish,
- *  72px tall, soft-blue press state, single-line label. */
-function QuickAccessButton({ icon, label, onClick, dark, fg }) {
-  const [pressed, setPressed] = useState(false);
-  const border = dark ? 'var(--dark-border)' : 'var(--border-subtle)';
-  const cardBg = dark ? 'var(--dark-surface-card)' : '#FFFFFF';
-  return (
-    <button
-      onClick={onClick}
-      onMouseDown={() => setPressed(true)}
-      onMouseUp={() => setPressed(false)}
-      onMouseLeave={() => setPressed(false)}
-      onTouchStart={() => setPressed(true)}
-      onTouchEnd={() => setPressed(false)}
-      style={{
-        width: '100%', height: 72, maxHeight: 76, boxSizing: 'border-box',
-        background: pressed ? 'var(--lino-blue-soft)' : cardBg,
-        border: `1px solid ${border}`, borderRadius: 12, padding: 10,
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4,
-        boxShadow: '0 1px 3px rgba(0,0,0,0.04)', cursor: 'pointer', transition: 'background 120ms ease',
-      }}
-    >
-      <div style={{ width: 30, height: 30, borderRadius: 8, background: 'var(--lino-blue-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-        <Icon name={icon} size={16} color="var(--lino-blue)" />
-      </div>
-      <span style={{ fontSize: 11, fontWeight: 600, color: fg, fontFamily: 'var(--font-fa)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>{label}</span>
-    </button>
-  );
-}
-
 const WALLET_NAMES = {
   IRR: 'کیف پول اصلی ریالی',
   USD: 'کیف پول ارزی دلاری',
@@ -51,6 +21,72 @@ const WALLET_NAMES = {
   GOLD: 'کیف پول طلا',
   SILVER: 'کیف پول نقره',
 };
+
+/* ----- QuickAccessButton v2 -----
+   Banking-style tile with:
+   - Tactile spring press state (scale + bg tint)
+   - Soft shadow on rest, lifted on hover
+   - Icon chip with smooth color transition
+   */
+function QuickAccessButton({ icon, label, onClick, dark, fg }) {
+  const [pressed, setPressed] = useState(false);
+  const [hover, setHover] = useState(false);
+  const border = dark ? 'var(--dark-border)' : 'var(--border-subtle)';
+  const cardBg = dark ? 'var(--dark-surface-card)' : '#FFFFFF';
+  const iconChipBg = dark
+    ? 'rgba(183,221,0,0.10)'
+    : 'var(--lino-blue-soft)';
+  return (
+    <button
+      onClick={onClick}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => { setPressed(false); setHover(false); }}
+      onMouseDown={() => setPressed(true)}
+      onMouseUp={() => setPressed(false)}
+      onTouchStart={() => setPressed(true)}
+      onTouchEnd={() => setPressed(false)}
+      style={{
+        width: '100%',
+        height: 72,
+        maxHeight: 76,
+        boxSizing: 'border-box',
+        background: pressed
+          ? (dark ? 'rgba(183,221,0,0.10)' : 'var(--lino-blue-soft)')
+          : cardBg,
+        border: `1px solid ${pressed ? 'var(--lino-blue)' : border}`,
+        borderRadius: 14,
+        padding: 10,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 4,
+        cursor: 'pointer',
+        boxShadow: pressed
+          ? '0 1px 1px rgba(0,0,0,0.04)'
+          : hover
+            ? 'var(--shadow-card-hover)'
+            : 'var(--shadow-card-rest)',
+        transform: pressed ? 'scale(0.96)' : 'scale(1)',
+        transition: 'background var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-spring-2), box-shadow var(--motion-base) var(--ease-out)',
+      }}
+    >
+      <div style={{
+        width: 30, height: 30, borderRadius: 8,
+        background: iconChipBg,
+        display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+        transition: 'background var(--motion-fast) var(--ease-out)',
+      }}>
+        <Icon name={icon} size={16} color={dark ? 'var(--lino-green)' : 'var(--lino-blue)'} />
+      </div>
+      <span style={{
+        fontSize: 11, fontWeight: 600, color: fg, fontFamily: 'var(--font-fa)',
+        whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+        maxWidth: '100%',
+      }}>{label}</span>
+    </button>
+  );
+}
 
 export function Home({
   dark,
@@ -75,34 +111,17 @@ export function Home({
   const unreadCount = notifications.filter(n => !n.read).length;
   const markAllRead = () => setNotifications(list => list.map(n => ({ ...n, read: true })));
   const wallet = wallets[walletIndex] || wallets[0];
-  const displayWallet = showBalance ? wallet : { ...wallet, balance: '•••••••' };
   const txs = transactionsByCurrency[wallet.currency] || [];
 
   // Feature 05: gray is reserved for borders/dividers/placeholders — all text
   // and icon colors in this module are pure black (light) / pure white (dark).
-  const bg = dark ? 'var(--dark-surface-page)' : 'var(--surface-page)';
+  const bg = dark ? 'var(--dark-surface-page)' : 'var(--surface-soft)';
   const fg = dark ? '#FFFFFF' : '#000000';
   const cardBg = dark ? 'var(--dark-surface-card)' : '#FFFFFF';
   const border = dark ? 'var(--dark-border)' : 'var(--border-subtle)';
 
-  const cardRefs = useRef([]);
-
-  function goToWallet(i) {
-    if (setWalletIndex) setWalletIndex(i);
-    cardRefs.current[i]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  }
-
   function selectWallet(i) {
     if (setWalletIndex) setWalletIndex(i);
-  }
-
-  function handleCarouselScroll(e) {
-    const el = e.currentTarget;
-    const cardWidth = el.firstElementChild ? el.firstElementChild.clientWidth : el.clientWidth * 0.84;
-    const idx = Math.round(Math.abs(el.scrollLeft) / (cardWidth + 14));
-    if (idx >= 0 && idx < wallets.length && setWalletIndex && idx !== walletIndex) {
-      setWalletIndex(idx);
-    }
   }
 
   if (selectedTx) {
@@ -199,71 +218,48 @@ export function Home({
         </div>
       </div>
 
-      {/* Digital Wallets Carousel */}
+      {/* Digital Wallets Carousel — new stacked-depth WalletCarousel */}
       <div data-name="wallet-section" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ fontSize: 13, fontWeight: 700, color: fg, fontFamily: 'var(--font-fa)' }}>
             کیف پول‌های فعال ({walletIndex + 1} از {wallets.length})
           </span>
-          <span style={{ fontSize: 11, color: 'var(--lino-blue)', fontWeight: 700, background: dark ? 'var(--lino-blue-soft-2)' : 'var(--lino-blue-soft)', padding: '2px 8px', borderRadius: 8 }}>
+          {/* key={wallet.currency} re-mounts the badge so the entrance animation re-fires on each wallet change */}
+          <span
+            key={wallet.currency}
+            style={{
+              fontSize: 11, color: 'var(--lino-blue)', fontWeight: 700,
+              background: dark ? 'var(--lino-blue-soft-2)' : 'var(--lino-blue-soft)',
+              padding: '3px 10px', borderRadius: 999,
+              fontFamily: 'var(--font-fa)',
+              transition: 'all var(--motion-base) var(--ease-spring-2)',
+              animation: 'lino-back-fade 320ms var(--ease-out) both',
+            }}
+          >
             {WALLET_CURRENCY_LABELS[wallet.currency] || wallet.currency}
           </span>
         </div>
 
-        {/* Carousel Container with Peeking effect */}
-        <div style={{ margin: '0 -20px', overflow: 'hidden' }}>
-          <div
-            onScroll={handleCarouselScroll}
-            style={{
-              display: 'flex', gap: 14, overflowX: 'auto',
-              scrollSnapType: 'x mandatory', WebkitOverflowScrolling: 'touch',
-              padding: '4px 28px 10px',
-            }}
-          >
-            {wallets.map((w, i) => (
-              <div
-                key={w.currency}
-                ref={(el) => { cardRefs.current[i] = el; }}
-                onClick={() => goToWallet(i)}
-                style={{
-                  minWidth: '84%', maxWidth: '84%', flexShrink: 0,
-                  scrollSnapAlign: 'center', scrollSnapStop: 'always', cursor: 'pointer',
-                  transition: 'transform 200ms ease',
-                  transform: i === walletIndex ? 'scale(1)' : 'scale(0.96)',
-                  opacity: i === walletIndex ? 1 : 0.85,
-                }}
-              >
-                <WalletCard
-                  {...(i === walletIndex ? displayWallet : { ...w, balance: '•••••••' })}
-                  type="wallet"
-                  showBalance={i === walletIndex && showBalance}
-                  onToggleBalance={() => setShowBalance(v => !v)}
-                  onOpenSettings={() => { selectWallet(i); onOpenWalletSettings && onOpenWalletSettings(); }}
-                  alias={WALLET_NAMES[w.currency]}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Dots */}
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 6 }}>
-          {wallets.map((w, i) => (
-            <button
-              key={w.currency}
-              onClick={() => goToWallet(i)}
-              aria-label={w.currency}
-              style={{
-                width: i === walletIndex ? 22 : 8, height: 8, borderRadius: 999, border: 'none', padding: 0, cursor: 'pointer',
-                background: i === walletIndex ? (dark ? 'var(--lino-green)' : 'var(--lino-blue)') : (dark ? 'var(--dark-border)' : 'var(--border-default)'),
-                transition: 'all 250ms ease',
-              }}
+        <WalletCarousel
+          items={wallets}
+          active={walletIndex}
+          onActiveChange={selectWallet}
+          dark={dark}
+          ariaLabel="wallet-carousel"
+          renderItem={(w, i, isActive) => (
+            <WalletCard
+              {...(isActive ? w : { ...w, balance: '•••••••' })}
+              type="wallet"
+              showBalance={isActive && showBalance}
+              onToggleBalance={() => setShowBalance(v => !v)}
+              onOpenSettings={() => { selectWallet(i); onOpenWalletSettings && onOpenWalletSettings(); }}
+              alias={WALLET_NAMES[w.currency]}
             />
-          ))}
-        </div>
+          )}
+        />
       </div>
 
-      {/* Quick Access: Transfer, Exchange, Share Account — small, minimal, premium */}
+      {/* Quick Access: Transfer, Exchange, Share Account — soft-minimal tiles */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
         {[
           { icon: 'send', label: 'انتقال', action: onOpenTransfer },

@@ -1,6 +1,7 @@
 html, body {
   margin: 0;
   overflow-x: hidden;
+  background: var(--surface-soft, var(--surface-page));
 }
 
 /* The app fills exactly one viewport (dvh accounts for mobile browser chrome);
@@ -38,4 +39,82 @@ html, body {
 @keyframes lino-fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/* ============================================================
+   Lino Wallet — banking-grade micro-animations
+   ============================================================ */
+
+/* Card flip — spring-eased 3D rotation, paired with a stagger of back face
+   children (animation-delay used by individual rows on the back face). */
+@keyframes lino-flip-front-out {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(180deg); }
+}
+@keyframes lino-flip-back-in {
+  from { transform: rotateY(180deg); }
+  to   { transform: rotateY(360deg); }
+}
+
+/* Back-face content reveals — used with animation-delay for the staggered
+   "info appearing on the back" pattern. */
+@keyframes lino-back-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Balance digit roll — when toggling show/hide, digits slide up into place
+   from below. Applied to each glyph of the balance string. */
+@keyframes lino-digit-roll {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Holographic shimmer — light sweep that travels across the card on hover /
+   tap. Applied to a `::after` pseudo overlay. */
+@keyframes lino-shimmer-sweep {
+  from { transform: translateX(-150%) skewX(-20deg); }
+  to   { transform: translateX(250%)  skewX(-20deg); }
+}
+
+/* Carousel card entrance — used for the active card. The off-screen adjacent
+   cards animate IN on initial mount with a soft spring. */
+@keyframes lino-card-enter {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* Dot indicator — active dot uses this to land into its expanded state. */
+@keyframes lino-dot-pop {
+  from { transform: scale(0.6); }
+  to   { transform: scale(1);   }
+}
+
+/* Press spring — used on quick-action tiles. The scale dips slightly below
+   the resting scale for one frame, then overshoots, then settles. */
+@keyframes lino-press-spring {
+  0%   { transform: scale(1);    }
+  35%  { transform: scale(0.94); }
+  70%  { transform: scale(1.04); }
+  100% { transform: scale(1);    }
+}
+
+/* Soft expand — for collapsible rows in settings pages. Used with
+   `max-height` + `opacity` for a "smooth unroll" feel. */
+@keyframes lino-soft-expand {
+  from { max-height: 0; opacity: 0; }
+  to   { max-height: 600px; opacity: 1; }
+}
+
+/* Confetti-like pulse on successful card action (settings save, etc.) */
+@keyframes lino-pulse-ring {
+  0%   { transform: scale(0.95); opacity: 0.6; }
+  100% { transform: scale(1.4);  opacity: 0;   }
+}
+
+/* Card stack — adjacent peeking cards rise slightly when the active card
+   changes (gives the "settling into place" feeling). */
+@keyframes lino-peek-rise {
+  from { transform: translateY(8px); }
+  to   { transform: translateY(0);  }
 }
