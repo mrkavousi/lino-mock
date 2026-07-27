@@ -114,8 +114,7 @@ export function App() {
     transfer: (
       <Transfer
         dark={dark}
-        walletIndex={walletIndex}
-        onOpenTransfer={() => checkAccess(() => setTransferSheetOpen(true))}
+        onReturnWallet={goHome}
       />
     ),
     profile: (

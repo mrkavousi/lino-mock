@@ -1,7 +1,9 @@
 import React, { useState, useRef } from 'react';
 import { WalletCard, TransactionRow, SectionHeader, Button, Icon, BottomSheet, CenteredModal } from '../design-system/index.js';
 import { wallets, transactionsByCurrency } from '../data.js';
-import { TransactionDetails } from './TransactionDetails.jsx';
+import { ReceiptPage } from './ReceiptPage.jsx';
+
+const STATUS_LABELS = { done: 'موفق', pending: 'در حال بررسی', failed: 'ناموفق' };
 
 export function Cards({ dark, walletIndex = 0, setWalletIndex, onOpenTransfer, cardSettings: allCardSettings, onUpdateCardSettings, onOpenCardSettings }) {
   const [showBalance, setShowBalance] = useState(true);
@@ -43,6 +45,27 @@ export function Cards({ dark, walletIndex = 0, setWalletIndex, onOpenTransfer, c
       setCardSuccessMsg(false);
       setNewCardModalOpen(false);
     }, 2000);
+  }
+
+  if (selectedTx) {
+    const tracking = `LN-${(selectedTx.name.length * 7919).toString().slice(0, 8)}`;
+    return (
+      <ReceiptPage
+        dark={dark}
+        onBack={() => setSelectedTx(null)}
+        title="رسید تراکنش"
+        status={selectedTx.status}
+        amount={`${selectedTx.negative ? '-' : ''}${selectedTx.amount}`}
+        trackingId={tracking}
+        rows={[
+          ['وضعیت', STATUS_LABELS[selectedTx.status] || STATUS_LABELS.done],
+          ['گیرنده / پذیرنده', selectedTx.name],
+          ['کیف پول', selectedTx.currency],
+          ['کارمزد', selectedTx.currency === 'IRR' ? 'رایگان' : '۰.۰۰'],
+          ['تاریخ و ساعت', selectedTx.date],
+        ]}
+      />
+    );
   }
 
   return (
@@ -212,11 +235,6 @@ export function Cards({ dark, walletIndex = 0, setWalletIndex, onOpenTransfer, c
           </div>
         </div>
       </CenteredModal>
-
-      {/* Transaction Detail BottomSheet */}
-      <BottomSheet open={!!selectedTx} onClose={() => setSelectedTx(null)} dark={dark} title="جزئیات تراکنش">
-        {selectedTx && <TransactionDetails tx={selectedTx} dark={dark} />}
-      </BottomSheet>
 
       {/* Request New Card Modal / BottomSheet */}
       <BottomSheet open={newCardModalOpen} onClose={() => setNewCardModalOpen(false)} dark={dark} title="درخواست کارت جدید">

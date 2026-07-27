@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconButton, ProgressBar, Button, Icon } from '../design-system/index.js';
+import { IconButton, ProgressBar, Button, Icon, Switch } from '../design-system/index.js';
 import { Verification } from './Verification.jsx';
 import { ShareAccountModal } from './ShareAccountModal.jsx';
 import { UserInfoPage } from './profile/UserInfoPage.jsx';
@@ -7,8 +7,6 @@ import { DevicesPage } from './profile/DevicesPage.jsx';
 import { PasswordPage } from './profile/PasswordPage.jsx';
 import { TwoFactorPage } from './profile/TwoFactorPage.jsx';
 import { BiometricsPage } from './profile/BiometricsPage.jsx';
-import { LanguagePage } from './profile/LanguagePage.jsx';
-import { ThemePage } from './profile/ThemePage.jsx';
 import { NotificationsPage } from './profile/NotificationsPage.jsx';
 import { FaqPage } from './profile/FaqPage.jsx';
 import { SupportPage } from './profile/SupportPage.jsx';
@@ -35,9 +33,7 @@ const securityRows = [
 ];
 
 const prefRows = [
-  { icon: 'globe', label: 'تغییر زبان', sub: 'فارسی', nav: 'language' },
   { icon: 'bell', label: 'اعلان‌ها', sub: 'پیامک و ایمیل', nav: 'notifications' },
-  { icon: 'settings', label: 'تم برنامه', sub: 'ظاهر و حالت شب', nav: 'theme' },
 ];
 
 const supportRows = [
@@ -64,6 +60,53 @@ function Row({ icon, label, sub, dark, onClick }) {
         <div data-name="profile-row-sub" style={{ fontFamily: 'var(--font-fa)', fontSize: 11, color: sc }}>{sub}</div>
       </div>
       <Icon name="chevron-left" size={16} color={sc} />
+    </div>
+  );
+}
+
+/** Inline language toggle row — switches فارسی <-> English directly on the profile page. */
+function LanguageSwitchRow({ dark }) {
+  const [lang, setLang] = useState('fa');
+  const fg = dark ? '#FFFFFF' : '#000000';
+  return (
+    <div
+      data-name="profile-row"
+      style={{
+        display: 'flex', alignItems: 'center', gap: 12, padding: '14px 4px',
+        borderBottom: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-subtle)'}`,
+      }}
+    >
+      <Icon name="globe" size={18} color="var(--lino-blue)" />
+      <div data-name="profile-row-text" style={{ flex: 1, textAlign: 'right' }}>
+        <div style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: fg }}>تغییر زبان</div>
+        <div style={{ fontFamily: 'var(--font-fa)', fontSize: 11, color: fg }}>{lang === 'fa' ? 'فارسی' : 'English'}</div>
+      </div>
+      <span style={{ fontSize: 11, fontFamily: 'var(--font-en)', fontWeight: lang === 'en' ? 700 : 500, color: lang === 'en' ? 'var(--lino-blue)' : fg }}>EN</span>
+      <Switch checked={lang === 'fa'} onChange={(v) => setLang(v ? 'fa' : 'en')} ariaLabel="تغییر زبان برنامه" />
+      <span style={{ fontSize: 11, fontFamily: 'var(--font-fa)', fontWeight: lang === 'fa' ? 700 : 500, color: lang === 'fa' ? 'var(--lino-blue)' : fg }}>فا</span>
+    </div>
+  );
+}
+
+/** Inline theme toggle row — switches light/dark directly on the profile page, with sun/moon icons. */
+function ThemeSwitchRow({ dark, setDark }) {
+  const fg = dark ? '#FFFFFF' : '#000000';
+  return (
+    <div
+      data-name="profile-row"
+      style={{
+        display: 'flex', alignItems: 'center', gap: 12, padding: '14px 4px',
+        borderBottom: `1px solid ${dark ? 'var(--dark-border)' : 'var(--border-subtle)'}`,
+      }}
+    >
+      <Icon name={dark ? 'moon' : 'sun'} size={18} color="var(--lino-blue)" />
+      <div data-name="profile-row-text" style={{ flex: 1, textAlign: 'right' }}>
+        <div style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: fg }}>تم برنامه</div>
+        <div style={{ fontFamily: 'var(--font-fa)', fontSize: 11, color: fg }}>{dark ? 'حالت تیره' : 'حالت روشن'}</div>
+      </div>
+      <Icon name="sun" size={15} color={!dark ? 'var(--lino-blue)' : fg} />
+      <Switch checked={!dark} onChange={(v) => setDark && setDark(!v)} ariaLabel="تغییر تم برنامه" />
+      <Icon name="moon" size={15} color={dark ? 'var(--lino-blue)' : fg} />
     </div>
   );
 }
@@ -303,12 +346,6 @@ export function Profile({
   if (section === 'biometrics') {
     return <BiometricsPage dark={dark} onBack={goMain} />;
   }
-  if (section === 'language') {
-    return <LanguagePage dark={dark} onBack={goMain} />;
-  }
-  if (section === 'theme') {
-    return <ThemePage dark={dark} setDark={setDark} onBack={goMain} />;
-  }
   if (section === 'notifications') {
     return <NotificationsPage dark={dark} onBack={goMain} />;
   }
@@ -445,7 +482,10 @@ export function Profile({
 
       <div data-name="security-section">
         <div data-name="section-label" style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: fg, marginBottom: 4 }}>امنیت و تنظیمات</div>
-        {securityRows.concat(prefRows).map(r => <Row key={r.label} {...r} dark={dark} onClick={() => handleRowClick(r)} />)}
+        {securityRows.map(r => <Row key={r.label} {...r} dark={dark} onClick={() => handleRowClick(r)} />)}
+        <LanguageSwitchRow dark={dark} />
+        {prefRows.map(r => <Row key={r.label} {...r} dark={dark} onClick={() => handleRowClick(r)} />)}
+        <ThemeSwitchRow dark={dark} setDark={setDark} />
       </div>
 
       <div data-name="support-section">

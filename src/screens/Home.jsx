@@ -1,8 +1,10 @@
 import React, { useRef, useState } from 'react';
-import { WalletCard, TransactionRow, SectionHeader, IconButton, Button, Icon, BottomSheet } from '../design-system/index.js';
+import { WalletCard, TransactionRow, SectionHeader, IconButton, Button, Icon } from '../design-system/index.js';
 import { transactionsByCurrency, wallets, initialNotifications } from '../data.js';
-import { TransactionDetails } from './TransactionDetails.jsx';
+import { ReceiptPage } from './ReceiptPage.jsx';
 import { ShareAccountModal } from './ShareAccountModal.jsx';
+
+const STATUS_LABELS = { done: 'موفق', pending: 'در حال بررسی', failed: 'ناموفق' };
 
 const WALLET_CURRENCY_LABELS = {
   IRR: 'کیف پول ریالی',
@@ -11,6 +13,36 @@ const WALLET_CURRENCY_LABELS = {
   GOLD: 'کیف پول طلا',
   SILVER: 'کیف پول نقره',
 };
+
+/** Compact banking-style quick-access tile (Revolut/Wise/Monzo-like): square-ish,
+ *  72px tall, soft-blue press state, single-line label. */
+function QuickAccessButton({ icon, label, onClick, dark, fg }) {
+  const [pressed, setPressed] = useState(false);
+  const border = dark ? 'var(--dark-border)' : 'var(--border-subtle)';
+  const cardBg = dark ? 'var(--dark-surface-card)' : '#FFFFFF';
+  return (
+    <button
+      onClick={onClick}
+      onMouseDown={() => setPressed(true)}
+      onMouseUp={() => setPressed(false)}
+      onMouseLeave={() => setPressed(false)}
+      onTouchStart={() => setPressed(true)}
+      onTouchEnd={() => setPressed(false)}
+      style={{
+        width: '100%', height: 72, maxHeight: 76, boxSizing: 'border-box',
+        background: pressed ? 'var(--lino-blue-soft)' : cardBg,
+        border: `1px solid ${border}`, borderRadius: 12, padding: 10,
+        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4,
+        boxShadow: '0 1px 3px rgba(0,0,0,0.04)', cursor: 'pointer', transition: 'background 120ms ease',
+      }}
+    >
+      <div style={{ width: 30, height: 30, borderRadius: 8, background: 'var(--lino-blue-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <Icon name={icon} size={16} color="var(--lino-blue)" />
+      </div>
+      <span style={{ fontSize: 11, fontWeight: 600, color: fg, fontFamily: 'var(--font-fa)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>{label}</span>
+    </button>
+  );
+}
 
 const WALLET_NAMES = {
   IRR: 'کیف پول اصلی ریالی',
@@ -71,6 +103,27 @@ export function Home({
     if (idx >= 0 && idx < wallets.length && setWalletIndex && idx !== walletIndex) {
       setWalletIndex(idx);
     }
+  }
+
+  if (selectedTx) {
+    const tracking = `LN-${(selectedTx.name.length * 7919).toString().slice(0, 8)}`;
+    return (
+      <ReceiptPage
+        dark={dark}
+        onBack={() => setSelectedTx(null)}
+        title="رسید تراکنش"
+        status={selectedTx.status}
+        amount={`${selectedTx.negative ? '-' : ''}${selectedTx.amount}`}
+        trackingId={tracking}
+        rows={[
+          ['وضعیت', STATUS_LABELS[selectedTx.status] || STATUS_LABELS.done],
+          ['گیرنده / پذیرنده', selectedTx.name],
+          ['کیف پول', selectedTx.currency],
+          ['کارمزد', selectedTx.currency === 'IRR' ? 'رایگان' : '۰.۰۰'],
+          ['تاریخ و ساعت', selectedTx.date],
+        ]}
+      />
+    );
   }
 
   return (
@@ -215,24 +268,9 @@ export function Home({
         {[
           { icon: 'send', label: 'انتقال', action: onOpenTransfer },
           { icon: 'repeat', label: 'تبدیل ارز', action: onOpenExchange },
-          { icon: 'share-2', label: 'اشتراک‌گذاری', action: () => setShareWallet(wallet) },
+          { icon: 'share-2', label: 'اشتراک حساب', action: () => setShareWallet(wallet) },
         ].map((item, idx) => (
-          <button
-            key={idx}
-            onClick={item.action}
-            style={{
-              background: cardBg, border: `1px solid ${border}`, borderRadius: 14, padding: '10px 6px',
-              display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5, cursor: 'pointer',
-            }}
-          >
-            <div style={{
-              width: 26, height: 26, borderRadius: 8, background: 'var(--lino-blue-soft)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center'
-            }}>
-              <Icon name={item.icon} size={13} color="var(--lino-blue)" />
-            </div>
-            <span style={{ fontSize: 10, fontWeight: 600, color: fg, fontFamily: 'var(--font-fa)', textAlign: 'center' }}>{item.label}</span>
-          </button>
+          <QuickAccessButton key={idx} icon={item.icon} label={item.label} onClick={item.action} dark={dark} fg={fg} />
         ))}
       </div>
 
@@ -269,11 +307,6 @@ export function Home({
           )}
         </div>
       </div>
-
-      {/* Transaction Details BottomSheet */}
-      <BottomSheet open={!!selectedTx} onClose={() => setSelectedTx(null)} dark={dark} title="جزئیات تراکنش">
-        {selectedTx && <TransactionDetails tx={selectedTx} dark={dark} />}
-      </BottomSheet>
 
       {/* Share Account — centered responsive modal */}
       <ShareAccountModal

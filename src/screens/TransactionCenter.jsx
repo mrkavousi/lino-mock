@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { IconButton, Icon, Button, BottomSheet } from '../design-system/index.js';
+import { IconButton, Icon } from '../design-system/index.js';
 import { purchaseHistory } from '../data.js';
 import { copyToClipboard } from '../utils/clipboard.js';
+import { ReceiptPage } from './ReceiptPage.jsx';
 
 const TYPE_FILTERS = [
   { key: 'all', label: '🌐 همه سوابق' },
@@ -46,6 +47,28 @@ export function TransactionCenter({ dark, onBack }) {
     copyToClipboard(code);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 1500);
+  }
+
+  if (selectedItem) {
+    const tracking = `LN-${(selectedItem.title.length * 7919).toString().slice(0, 8)}`;
+    return (
+      <ReceiptPage
+        dark={dark}
+        onBack={() => setSelectedItem(null)}
+        title="رسید سابقه خرید"
+        status={selectedItem.status}
+        amount={selectedItem.amount}
+        trackingId={tracking}
+        code={selectedItem.code}
+        codeLabel="کد لایسنس گیفت کارت لینو"
+        rows={[
+          ['عنوان خرید', selectedItem.title],
+          ['دسته سابقه', selectedItem.category],
+          ['تاریخ و زمان', selectedItem.date],
+          ['وضعیت تراکنش', selectedItem.status === 'done' ? 'موفق و تایید شده' : 'در حال پردازش'],
+        ]}
+      />
+    );
   }
 
   return (
@@ -173,54 +196,6 @@ export function TransactionCenter({ dark, onBack }) {
           ))
         )}
       </div>
-
-      {/* Purchase Receipt Details BottomSheet */}
-      <BottomSheet open={!!selectedItem} onClose={() => setSelectedItem(null)} dark={dark} title="رسید سابقه خرید">
-        {selectedItem && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16, paddingBottom: 24 }}>
-            <div style={{
-              background: dark ? 'var(--dark-surface-page)' : 'var(--surface-muted)',
-              borderRadius: 18, padding: 16, display: 'flex', flexDirection: 'column', gap: 12
-            }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: 12, color: fgSec }}>عنوان خرید:</span>
-                <span style={{ fontSize: 13, fontWeight: 700, color: fg, fontFamily: 'var(--font-fa)' }}>{selectedItem.title}</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: 12, color: fgSec }}>تاریخ و زمان:</span>
-                <span style={{ fontSize: 12, fontWeight: 600, color: fg, fontFamily: 'var(--font-fa)' }}>{selectedItem.date}</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: 12, color: fgSec }}>دسته سابقه:</span>
-                <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--lino-blue)', fontFamily: 'var(--font-fa)' }}>{selectedItem.category}</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: 12, color: fgSec }}>مبلغ پرداختی:</span>
-                <span style={{ fontSize: 15, fontWeight: 800, color: fg, fontFamily: 'var(--font-fa)' }}>{selectedItem.amount}</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: 12, color: fgSec }}>وضعیت تراکنش:</span>
-                <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--lino-green)' }}>موفق و تایید شده ✅</span>
-              </div>
-            </div>
-
-            {selectedItem.code && (
-              <div style={{
-                background: 'var(--lino-green)', color: 'var(--lino-blue)', borderRadius: 16, padding: 16,
-                display: 'flex', flexDirection: 'column', gap: 8, textAlign: 'center'
-              }}>
-                <span style={{ fontSize: 12, fontWeight: 700 }}>کد لایسنس گیفت کارت لینو:</span>
-                <div style={{ background: '#fff', padding: 12, borderRadius: 12, fontWeight: 800, fontSize: 16, letterSpacing: 1.5, fontFamily: 'var(--font-en)' }}>
-                  {selectedItem.code}
-                </div>
-                <Button variant="primary" icon="copy" onClick={(e) => handleCopyCode(e, selectedItem.id, selectedItem.code)}>
-                  {copiedId === selectedItem.id ? 'کد کپی شد' : 'کپی کد گیفت کارت'}
-                </Button>
-              </div>
-            )}
-          </div>
-        )}
-      </BottomSheet>
 
     </div>
   );
