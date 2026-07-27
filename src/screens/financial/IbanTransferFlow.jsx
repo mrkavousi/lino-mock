@@ -36,8 +36,8 @@ function businessHoursStatus() {
 
 function ValidateStep({ dark, ibanDigits, onConfirm }) {
   const [loading, setLoading] = useState(true);
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
   const bankName = IBAN_BANKS[ibanDigits.slice(0, 3)] || 'بانک شناسایی نشد';
 
   useEffect(() => {
@@ -76,8 +76,8 @@ export function IbanTransferFlow({ dark, onExit, variant }) {
   const [ibanDigits, setIbanDigits] = useState('');
   const [amount, setAmount] = useState('');
   const [description, setDescription] = useState('');
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
   const key = sequence[step];
 
   function back() {

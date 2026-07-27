@@ -4,8 +4,8 @@ import { StatusBadge } from '../feedback/StatusBadge.jsx';
 
 /** One row in a transaction list: icon, counterparty, timestamp, amount, status. */
 export function TransactionRow({ icon = 'arrow-up-right', name, date, amount, status = 'done', negative = false, dark = false }) {
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
   return (
     <div data-name="transaction-row" style={{
       display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px',

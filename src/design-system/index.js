@@ -3,6 +3,8 @@ export { Button } from './components/core/Button.jsx';
 export { Card } from './components/core/Card.jsx';
 export { IconButton } from './components/core/IconButton.jsx';
 export { BottomSheet } from './components/core/BottomSheet.jsx';
+export { CenteredModal } from './components/core/CenteredModal.jsx';
+export { Switch } from './components/core/Switch.jsx';
 export { StatusBadge } from './components/feedback/StatusBadge.jsx';
 export { ProgressBar } from './components/feedback/ProgressBar.jsx';
 export { BottomNav } from './components/navigation/BottomNav.jsx';

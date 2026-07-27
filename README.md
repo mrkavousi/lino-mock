@@ -1,3 +1,4 @@
+
 # Lino App
 
 Vite + React frontend generated from the **Lino Design System** (Claude Design). A Persian (RTL) fintech super-app: Home/Dashboard, Transfer, Financial Services, Investment, International Services, and Profile screens, with light/dark mode and multi-currency wallet switching.

@@ -29,8 +29,8 @@ function formatCard(digits) {
 function InquiryStep({ dark, bank, onConfirm }) {
   const [loading, setLoading] = useState(true);
   const [name] = useState(() => NAME_POOL[Math.floor(Math.random() * NAME_POOL.length)]);
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
 
   useEffect(() => {
     const t = setTimeout(() => setLoading(false), 700);
@@ -68,8 +68,8 @@ export function CardToCardFlow({ dark, onExit }) {
   const [cardDigits, setCardDigits] = useState('');
   const [recipient, setRecipient] = useState(null); // { name, bank, last4 }
   const [amount, setAmount] = useState('');
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
   const bank = detectBank(cardDigits);
 
   function back() {

@@ -3,8 +3,8 @@ import { Button } from '../../../design-system/index.js';
 
 /** Shared review screen — every flow lands here before Authentication. */
 export function ReviewStep({ dark, rows, amountLabel, amount, onConfirm }) {
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
   return (
     <>
       <div data-name="review-card" style={{ background: dark ? 'var(--dark-surface-card)' : 'var(--surface-muted)', borderRadius: 20, padding: 18, display: 'flex', flexDirection: 'column', gap: 14 }}>

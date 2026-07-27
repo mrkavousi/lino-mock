@@ -10,8 +10,8 @@ const LEVELS = [
 ];
 
 function LevelCard({ dark, entry, status, uploaded, onToggleDoc }) {
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
   const border = dark ? 'var(--dark-border)' : 'var(--border-default)';
   const docs = entry.docs || [];
   const allUploaded = docs.length > 0 && docs.every(d => uploaded.includes(`${entry.level}-${d}`));
@@ -79,8 +79,8 @@ function LevelCard({ dark, entry, status, uploaded, onToggleDoc }) {
 
 export function Verification({ dark, onBack }) {
   const [uploaded, setUploaded] = useState([]);
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
 
   function toggleDoc(key) {
     setUploaded(u => u.includes(key) ? u.filter(x => x !== key) : [...u, key]);

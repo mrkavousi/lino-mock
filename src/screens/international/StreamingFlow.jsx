@@ -18,8 +18,8 @@ export function StreamingFlow({ dark, preset, onExit }) {
   const [plan, setPlan] = useState(null);
   const service = preset?.service || 'اشتراک فیلم و سریال';
   const key = SEQUENCE[step];
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
 
   function back() { if (step === 0) return onExit(); setStep(s => s - 1); }
   function next() { setStep(s => s + 1); }

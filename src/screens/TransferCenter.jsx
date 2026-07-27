@@ -26,8 +26,8 @@ const OPTIONS = [
 
 export function TransferCenter({ dark, onSelect }) {
   const [openHelp, setOpenHelp] = useState(null);
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
 
   return (
     <div data-name="transfer-center-list" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>

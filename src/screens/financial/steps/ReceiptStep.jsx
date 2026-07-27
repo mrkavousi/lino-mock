@@ -14,8 +14,8 @@ const MORE_OPTIONS = [
  *  actions + a "more options" sheet) per the Transaction Receipt design spec.
  *  Optional `code` renders a copyable delivery code (e.g. a gift card code). */
 export function ReceiptStep({ dark, amount, rows, code, onHome }) {
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
   const [transactionId] = useState(() => `TXN-${Math.floor(100000000 + Math.random() * 899999999)}`);
   const [tracking] = useState(() => `LN-${Math.floor(10000000 + Math.random() * 89999999)}`);
   const [copiedCode, setCopiedCode] = useState(false);

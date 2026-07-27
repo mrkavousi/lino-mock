@@ -14,8 +14,8 @@ export function Lino2LinoFlow({ dark, onExit }) {
   const [query, setQuery] = useState('');
   const [contact, setContact] = useState(null);
   const [amount, setAmount] = useState('');
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
   const filtered = contacts.filter(c => c.name.includes(query));
 
   function back() {

@@ -19,8 +19,8 @@ export function MobileRecharge({ dark, preset, onExit }) {
   const [amount, setAmount] = useState(null);
 
   const operator = useMemo(() => OPERATORS.find(o => phone.startsWith(o.prefix)), [phone]);
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
 
   function back() {
     if (step === 0) return onExit();

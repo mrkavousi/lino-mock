@@ -12,8 +12,8 @@ const STATUS_HERO = {
  *  (hero status icon, prominent amount, divided-row card, actions, footer).
  *  Shared by Home's recent-transactions list and the full Transaction Center. */
 export function TransactionDetails({ tx, dark }) {
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
+  const sub = dark ? '#FFFFFF' : '#000000';
+  const fg = dark ? '#FFFFFF' : '#000000';
   const [copiedTracking, setCopiedTracking] = useState(false);
   const tracking = `LN-${(tx.name.length * 7919).toString().slice(0, 8)}`;
   const transactionId = `TXN-${(tx.name.length * 104729).toString().slice(0, 9)}`;

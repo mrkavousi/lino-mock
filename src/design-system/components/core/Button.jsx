@@ -26,8 +26,8 @@ export function Button({
 
   let bg, fg, border, iconColor;
   if (disabled) {
-    bg = dark ? '#334155' : '#E2E8F0';
-    fg = dark ? '#64748B' : '#94A3B8';
+    bg = dark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)';
+    fg = dark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.35)';
     border = 'none';
     iconColor = fg;
   } else if (variant === 'primary') {
@@ -44,7 +44,7 @@ export function Button({
   } else if (variant === 'tile') {
     // Quick-access / service tile button per spec
     bg = dark ? '#1E293B' : active ? 'var(--lino-blue)' : '#FFFFFF';
-    fg = dark ? '#FFFFFF' : active ? '#FFFFFF' : 'var(--text-primary)';
+    fg = dark ? '#FFFFFF' : active ? '#FFFFFF' : '#000000';
     iconColor = active ? '#FFFFFF' : 'var(--lino-green)';
     border = dark ? 'none' : active ? 'none' : '1px solid var(--border-subtle)';
     if (hover && !active) { bg = 'rgba(6,71,137,0.06)'; border = '1px solid rgba(6,71,137,0.18)'; }

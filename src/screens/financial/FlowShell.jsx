@@ -4,7 +4,7 @@ import { IconButton, ProgressBar } from '../../design-system/index.js';
 /** Shared shell for every Financial Services flow: back button, title, step progress. */
 export function FlowShell({ dark, title, step, steps, onBack, children }) {
   const bg = dark ? 'var(--dark-surface-page)' : '#fff';
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
   return (
     <div data-name="flow-shell-container" style={{ background: bg, minHeight: '100%', padding: '16px 20px 32px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div data-name="flow-header" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>

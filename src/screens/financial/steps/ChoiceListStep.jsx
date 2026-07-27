@@ -3,8 +3,8 @@ import { Button } from '../../../design-system/index.js';
 
 /** Shared single-select option list (plan/value/package pickers) + a Continue button. */
 export function ChoiceListStep({ dark, title, options, value, onSelect, onConfirm }) {
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
   return (
     <>
       {title && <div data-name="choice-list-title" style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 14, color: fg }}>{title}</div>}

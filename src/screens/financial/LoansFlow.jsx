@@ -28,8 +28,8 @@ export function LoansFlow({ dark, preset, onExit }) {
   const [payAction, setPayAction] = useState(null); // { label, amount } | null
   const [paySubStep, setPaySubStep] = useState(0); // 0 review, 1 auth, 2 receipt
 
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
 
   function back() {
     if (payAction) {

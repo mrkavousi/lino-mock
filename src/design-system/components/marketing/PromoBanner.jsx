@@ -21,8 +21,8 @@ export function PromoBanner({ slides, eyebrow, title, subtitle, actionLabel, onA
         <div data-name="decor-circle-top" style={{ position: 'absolute', left: -40, top: -50, width: 160, height: 160, borderRadius: 999, background: 'rgba(255,255,255,0.18)' }} />
         <div data-name="decor-circle-bottom" style={{ position: 'absolute', right: -30, bottom: -40, width: 110, height: 110, borderRadius: 999, background: 'rgba(255,255,255,0.16)' }} />
         {s.eyebrow && <span style={{ position: 'relative', fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 13, color: 'var(--lino-blue)' }}>{s.eyebrow}</span>}
-        <span style={{ position: 'relative', fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 20, color: '#0B1220', maxWidth: '80%' }}>{s.title}</span>
-        {s.subtitle && <span style={{ position: 'relative', fontFamily: 'var(--font-fa)', fontWeight: 400, fontSize: 14, color: 'rgba(11,18,32,0.65)', maxWidth: '75%' }}>{s.subtitle}</span>}
+        <span style={{ position: 'relative', fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 20, color: '#000000', maxWidth: '80%' }}>{s.title}</span>
+        {s.subtitle && <span style={{ position: 'relative', fontFamily: 'var(--font-fa)', fontWeight: 400, fontSize: 14, color: 'rgba(0,0,0,0.65)', maxWidth: '75%' }}>{s.subtitle}</span>}
         {s.actionLabel && (
           <button onClick={s.onAction} style={{
             position: 'relative', alignSelf: 'flex-start', marginTop: 4, background: 'var(--lino-blue)', color: '#fff', border: 'none',

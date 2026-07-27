@@ -6,8 +6,8 @@ const PIN_LENGTH = 4;
 /** Shared authentication step — mock PIN entry used by every flow before Receipt. */
 export function AuthStep({ dark, onConfirm }) {
   const [pin, setPin] = useState('');
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
 
   function press(d) {
     if (pin.length >= PIN_LENGTH) return;

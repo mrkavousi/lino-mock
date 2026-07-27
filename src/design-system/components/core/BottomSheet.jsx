@@ -87,7 +87,7 @@ export function BottomSheet({ open, onClose, dark = false, title, children }) {
           <div data-name="drag-handle" style={{ width: 40, height: 4, borderRadius: 999, background: dark ? 'var(--dark-border)' : 'var(--border-default)' }} />
         </div>
         {title && (
-          <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 16, color: dark ? '#F8FAFC' : 'var(--text-primary)' }}>
+          <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 16, color: dark ? '#FFFFFF' : '#000000' }}>
             {title}
           </span>
         )}

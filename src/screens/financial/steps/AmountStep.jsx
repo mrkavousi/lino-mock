@@ -8,8 +8,8 @@ function formatDigits(v) {
 
 /** Shared amount entry — Toman input with a live Rial preview (1 Toman = 10 Rial). */
 export function AmountStep({ dark, amount, setAmount, onConfirm, label = 'مبلغ انتقال' }) {
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
   const rial = amount ? `${(Number(amount.replace(/,/g, '')) * 10).toLocaleString('en-US')} ریال` : null;
 
   return (

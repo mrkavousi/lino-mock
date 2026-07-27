@@ -8,8 +8,8 @@ import { AuthStep } from '../financial/steps/AuthStep.jsx';
 import { ReceiptStep } from '../financial/steps/ReceiptStep.jsx';
 import { CURRENCY_TRANSFER_RATES } from '../International.jsx';
 
-const CCY_LABEL = { IRR: 'ریال', USD: 'دلار', TRY: 'لیر' };
-const WALLET_TOMAN_RATE = { IRR: 1, USD: CURRENCY_TRANSFER_RATES.USD.rate, TRY: CURRENCY_TRANSFER_RATES.TRY.rate };
+const CCY_LABEL = { IRR: 'ریال', USD: 'دلار', TRY: 'لیر', GOLD: 'طلا', SILVER: 'نقره' };
+const WALLET_TOMAN_RATE = { IRR: 1, USD: CURRENCY_TRANSFER_RATES.USD.rate, TRY: CURRENCY_TRANSFER_RATES.TRY.rate, GOLD: 72200000, SILVER: 874000 };
 
 function cleanIban(v) {
   return v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 34);
@@ -22,8 +22,8 @@ function groupIban(v) {
  *  wallet by the shortfall at today's rate, then lets the user continue. */
 function TopupStep({ dark, amount, onConfirm }) {
   const [loading, setLoading] = useState(true);
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
 
   useEffect(() => {
     const t = setTimeout(() => setLoading(false), 900);
@@ -66,8 +66,8 @@ export function CurrencyTransferFlow({ dark, preset, onExit }) {
   const [ibanDigits, setIbanDigits] = useState('');
   const currency = preset?.currency || 'USD';
   const { label, rate } = CURRENCY_TRANSFER_RATES[currency] || CURRENCY_TRANSFER_RATES.USD;
-  const fg = dark ? '#F8FAFC' : 'var(--text-primary)';
-  const sub = dark ? '#94A3B8' : 'var(--text-secondary)';
+  const fg = dark ? '#FFFFFF' : '#000000';
+  const sub = dark ? '#FFFFFF' : '#000000';
 
   const toman = amount ? Number(amount.replace(/,/g, '')) : 0;
   const selectedWallet = wallets.find(w => w.currency === walletCcy);

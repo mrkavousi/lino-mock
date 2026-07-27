@@ -9,7 +9,7 @@ export function ContactAvatar({ initials, name, color = 'var(--lino-blue)', dark
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontFamily: 'var(--font-en)', fontWeight: 600, fontSize: 14,
       }}>{initials}</div>
-      {name && <span style={{ fontFamily: 'var(--font-fa)', fontSize: 11, color: dark ? '#94A3B8' : 'var(--text-secondary)', textAlign: 'center' }}>{name}</span>}
+      {name && <span style={{ fontFamily: 'var(--font-fa)', fontSize: 11, color: dark ? '#FFFFFF' : '#000000', textAlign: 'center' }}>{name}</span>}
     </div>
   );
 }
