@@ -3,10 +3,27 @@ import { WalletCard, WalletCarousel, TransactionRow, SectionHeader, Button, Icon
 import { wallets, transactionsByCurrency } from '../data.js';
 import { ReceiptPage } from './ReceiptPage.jsx';
 
+/* ============================================================
+   Cards v2 — UX-audited redesign
+   --------------------------------------------------------
+   Same principles as Home v2: one hero (the card carousel),
+   a tight quick-action row, and a recent-transactions list
+   capped at 4. The double-redundant transfer/share/QR actions
+   from the front of the card already cover the common cases,
+   so the bottom row only carries the destructive/admin ones.
+   ============================================================ */
+
 const STATUS_LABELS = { done: 'موفق', pending: 'در حال بررسی', failed: 'ناموفق' };
 
-export function Cards({ dark, walletIndex = 0, setWalletIndex, onOpenTransfer, cardSettings: allCardSettings, onUpdateCardSettings, onOpenCardSettings }) {
-  const [showBalance, setShowBalance] = useState(true);
+export function Cards({
+  dark,
+  walletIndex = 0,
+  setWalletIndex,
+  onOpenTransfer,
+  cardSettings: allCardSettings,
+  onUpdateCardSettings,
+  onOpenCardSettings,
+}) {
   const [freezeConfirmOpen, setFreezeConfirmOpen] = useState(false);
   const [selectedTx, setSelectedTx] = useState(null);
   const [newCardModalOpen, setNewCardModalOpen] = useState(false);
@@ -15,8 +32,7 @@ export function Cards({ dark, walletIndex = 0, setWalletIndex, onOpenTransfer, c
 
   const wallet = wallets[walletIndex] || wallets[0];
   const settings = (allCardSettings && allCardSettings[wallet.currency]) || {};
-  const displayWallet = showBalance ? wallet : { ...wallet, balance: '•••••••' };
-  const txs = transactionsByCurrency[wallet.currency] || [];
+  const txs = (transactionsByCurrency[wallet.currency] || []).slice(0, 4);
 
   const bg = dark ? 'var(--dark-surface-page)' : 'var(--surface-soft)';
   const fg = dark ? '#FFFFFF' : '#000000';
@@ -24,16 +40,10 @@ export function Cards({ dark, walletIndex = 0, setWalletIndex, onOpenTransfer, c
   const cardBg = dark ? 'var(--dark-surface-card)' : '#FFFFFF';
   const border = dark ? 'var(--dark-border)' : 'var(--border-subtle)';
 
-  function goToWallet(i) {
-    if (setWalletIndex) setWalletIndex(i);
-  }
-
+  function goToWallet(i) { if (setWalletIndex) setWalletIndex(i); }
   function handleRequestNewCard() {
     setCardSuccessMsg(true);
-    setTimeout(() => {
-      setCardSuccessMsg(false);
-      setNewCardModalOpen(false);
-    }, 2000);
+    setTimeout(() => { setCardSuccessMsg(false); setNewCardModalOpen(false); }, 2000);
   }
 
   if (selectedTx) {
@@ -58,43 +68,36 @@ export function Cards({ dark, walletIndex = 0, setWalletIndex, onOpenTransfer, c
   }
 
   return (
-    <div data-name="cards-screen" style={{ background: bg, minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 20 }}>
-      
-      {/* Header */}
-      <div data-name="header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 40, height: 40, borderRadius: 12, background: 'var(--lino-blue-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Icon name="credit-card" size={20} color="var(--lino-blue)" />
+    <div
+      data-name="cards-screen"
+      style={{
+        background: bg, minHeight: '100%',
+        padding: '20px 20px 120px',
+        display: 'flex', flexDirection: 'column', gap: 28,
+        boxSizing: 'border-box',
+      }}
+    >
+      {/* ---- 1. Compact header (just primary action) ---- */}
+      <header data-name="header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{
+            width: 36, height: 36, borderRadius: 10,
+            background: 'var(--lino-blue-soft)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+          }}>
+            <Icon name="credit-card" size={18} color="var(--lino-blue)" />
           </div>
-          <div>
-            <h1 style={{ margin: 0, fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>مدیریت کارت‌ها</h1>
-            <p style={{ margin: 0, fontFamily: 'var(--font-fa)', fontSize: 11, color: fgSec }}>کارت‌های اعتباری بین‌المللی فعال</p>
-          </div>
+          <h1 style={{ margin: 0, fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 16, color: fg }}>
+            کارت‌های من
+          </h1>
         </div>
-
         <Button variant="primary" size="sm" icon="plus" onClick={() => setNewCardModalOpen(true)}>
           کارت جدید
         </Button>
-      </div>
+      </header>
 
-      {/* Cards Carousel — new stacked-depth WalletCarousel */}
-      <div data-name="cards-carousel-container" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span style={{ fontSize: 12, fontWeight: 600, color: fgSec, fontFamily: 'var(--font-fa)' }}>
-            انتخاب کارت ({walletIndex + 1} از {wallets.length})
-          </span>
-          {settings.alias && (
-            <span style={{
-              fontSize: 11, fontWeight: 700, color: 'var(--lino-blue)',
-              background: dark ? 'var(--lino-blue-soft-2)' : 'var(--lino-blue-soft)',
-              padding: '3px 10px', borderRadius: 999,
-              fontFamily: 'var(--font-fa)',
-            }}>
-              {settings.alias}
-            </span>
-          )}
-        </div>
-
+      {/* ---- 2. HERO: Card carousel ---- */}
+      <section data-name="cards-carousel-section" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
         <WalletCarousel
           items={wallets}
           active={walletIndex}
@@ -105,63 +108,82 @@ export function Cards({ dark, walletIndex = 0, setWalletIndex, onOpenTransfer, c
             const cardSet = allCardSettings[w.currency] || {};
             return (
               <WalletCard
-                {...(isActive ? displayWallet : w)}
+                {...w}
                 type="card"
-                showBalance={showBalance}
-                onToggleBalance={() => setShowBalance(v => !v)}
-                onOpenSettings={onOpenCardSettings}
+                isActive={isActive}
+                showBalance={true}
                 isFrozen={cardSet.isFrozen}
                 alias={cardSet.alias}
               />
             );
           }}
         />
-      </div>
+      </section>
 
-      {/* Quick Action Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+      {/* ---- 3. Quick actions (only the meaningful ones) ---- */}
+      <nav data-name="quick-actions" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
         {[
-          { icon: 'settings', label: 'تنظیمات', color: '#064789', action: onOpenCardSettings },
-          { icon: 'lock', label: settings.isFrozen ? 'رفع مسدودی' : 'مسدودسازی', color: settings.isFrozen ? 'var(--status-success)' : 'var(--status-error)', action: () => setFreezeConfirmOpen(true) },
-          { icon: 'send', label: 'انتقال', color: '#064789', action: onOpenTransfer },
-        ].map((item, idx) => (
+          { key: 'settings', icon: 'settings', label: 'تنظیمات', color: 'var(--lino-blue)', action: onOpenCardSettings },
+          { key: 'freeze',   icon: settings.isFrozen ? 'unlock' : 'lock', label: settings.isFrozen ? 'رفع مسدودی' : 'مسدودسازی',
+            color: settings.isFrozen ? 'var(--status-success)' : 'var(--status-error)', action: () => setFreezeConfirmOpen(true) },
+          { key: 'transfer', icon: 'send', label: 'انتقال', color: 'var(--lino-blue)', action: onOpenTransfer },
+        ].map(item => (
           <button
-            key={idx}
+            key={item.key}
             onClick={item.action}
+            aria-label={item.label}
             style={{
-              background: cardBg, border: `1px solid ${border}`, borderRadius: 16, padding: '14px 6px',
-              display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, cursor: 'pointer',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.02)', transition: 'transform 150ms ease',
+              background: cardBg, border: `1px solid ${border}`,
+              borderRadius: 14, padding: '14px 8px',
+              display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
+              cursor: 'pointer',
+              boxShadow: 'var(--shadow-card-rest)',
+              transition: 'all var(--motion-fast) var(--ease-out)',
             }}
+            onMouseDown={(e) => e.currentTarget.style.transform = 'scale(0.97)'}
+            onMouseUp={(e) => e.currentTarget.style.transform = 'scale(1)'}
+            onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+            onTouchStart={(e) => e.currentTarget.style.transform = 'scale(0.97)'}
+            onTouchEnd={(e) => e.currentTarget.style.transform = 'scale(1)'}
           >
             <div style={{
-              width: 38, height: 38, borderRadius: 12, background: 'var(--lino-blue-soft)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center'
+              width: 36, height: 36, borderRadius: 10,
+              background: 'var(--lino-blue-soft)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
               <Icon name={item.icon} size={18} color={item.color} />
             </div>
-            <span style={{ fontSize: 11, fontWeight: 600, color: fg, fontFamily: 'var(--font-fa)' }}>{item.label}</span>
+            <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 12, color: fg }}>{item.label}</span>
           </button>
         ))}
-      </div>
+      </nav>
 
-      {/* Card Transactions */}
-      <div>
-        <SectionHeader title="تراکنش‌های این کارت" actionLabel="مشاهده همه" onAction={() => {}} dark={dark} />
-        <div style={{ background: cardBg, borderRadius: 20, border: `1px solid ${border}`, overflow: 'hidden' }}>
+      {/* ---- 4. Recent card transactions (capped at 4) ---- */}
+      <section data-name="transactions-section" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <SectionHeader title="تراکنش‌های اخیر" actionLabel="مشاهده همه" onAction={() => {}} dark={dark} />
+        <div
+          data-name="transactions-list"
+          style={{ background: cardBg, borderRadius: 18, border: `1px solid ${border}`, overflow: 'hidden' }}
+        >
           {txs.length > 0 ? (
             txs.map((t, i) => (
-              <div key={i} onClick={() => setSelectedTx({ ...t, currency: wallet.currency })} style={{ cursor: 'pointer' }}>
+              <div
+                key={i}
+                onClick={() => setSelectedTx({ ...t, currency: wallet.currency })}
+                style={{ cursor: 'pointer' }}
+              >
                 <TransactionRow {...t} dark={dark} />
               </div>
             ))
           ) : (
-            <div style={{ padding: 24, textAlign: 'center', color: fgSec, fontSize: 12 }}>تراکنشی یافت نشد</div>
+            <div style={{ padding: 28, textAlign: 'center', color: fgSec, fontSize: 12, opacity: 0.6 }}>
+              تراکنشی یافت نشد
+            </div>
           )}
         </div>
-      </div>
+      </section>
 
-      {/* Freeze / Unfreeze Confirmation Dialog */}
+      {/* ---- Modals (unchanged) ---- */}
       <CenteredModal open={freezeConfirmOpen} onClose={() => setFreezeConfirmOpen(false)} dark={dark}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 14 }}>
           <div style={{
@@ -196,7 +218,6 @@ export function Cards({ dark, walletIndex = 0, setWalletIndex, onOpenTransfer, c
         </div>
       </CenteredModal>
 
-      {/* Request New Card Modal / BottomSheet */}
       <BottomSheet open={newCardModalOpen} onClose={() => setNewCardModalOpen(false)} dark={dark} title="درخواست کارت جدید">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, paddingBottom: 24 }}>
           {cardSuccessMsg ? (
@@ -208,7 +229,6 @@ export function Cards({ dark, walletIndex = 0, setWalletIndex, onOpenTransfer, c
               <div style={{ fontSize: 12, color: fgSec, fontFamily: 'var(--font-fa)' }}>
                 نوع کارت مورد نظر خود را جهت صدور آنی انتخاب کنید:
               </div>
-
               {[
                 { id: 'virtual_visa', title: 'ویزا کارت مجازی (USD)', desc: 'تحویل آنلاین و آنی جهت خریدهای اینترنتی خارجی', icon: 'globe', tag: 'مجازی آنی' },
                 { id: 'physical_lino', title: 'لینو کارت فیزیکی (IRR)', desc: 'ارسال با پست پیشتاز به آدرس شما با امکان شخصی‌سازی', icon: 'credit-card', tag: 'فیزیکی' },
@@ -235,7 +255,6 @@ export function Cards({ dark, walletIndex = 0, setWalletIndex, onOpenTransfer, c
                   </div>
                 </div>
               ))}
-
               <Button variant="primary" icon="check" fullWidth onClick={handleRequestNewCard} style={{ marginTop: 10 }}>
                 ثبت درخواست و صدور کارت
               </Button>
@@ -243,7 +262,6 @@ export function Cards({ dark, walletIndex = 0, setWalletIndex, onOpenTransfer, c
           )}
         </div>
       </BottomSheet>
-
     </div>
   );
 }

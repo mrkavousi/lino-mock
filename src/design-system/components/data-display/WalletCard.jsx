@@ -80,6 +80,10 @@ export function WalletCard({
   alias = '',
   title = '',
   type = 'wallet',
+  /* `isActive` is informational only — used to decide whether a click
+     flips the card. The parent (carousel) is responsible for activating
+     the card; the card itself never activates siblings. */
+  isActive = true,
 }) {
   const [flipped, setFlipped] = useState(false);
   const [copied, setCopied] = useState(null);
@@ -88,6 +92,10 @@ export function WalletCard({
 
   const toggleFlip = (e) => {
     e?.stopPropagation();
+    /* Only allow flip if this card is the active one — clicking an
+       inactive card must first activate it (handled by the carousel
+       parent's onClick). This is the fix for the desktop bug. */
+    if (!isActive) return;
     setFlipped(f => !f);
   };
 

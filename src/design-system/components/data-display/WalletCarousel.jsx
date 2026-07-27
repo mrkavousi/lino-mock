@@ -1,14 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 /* ============================================================
-   WalletCarousel — flat, minimal, mono-tone
-   - Active card: full opacity, full size
-   - Adjacent cards: gentle edge peek (8% width visible) with a
-     soft fade so the user knows more cards exist
+   WalletCarousel v3 — flat, minimal, click-safe
+   - Active card: full opacity, 100% width, centered
+   - Adjacent cards: gentle edge peek (5-8% width visible) with
+     a soft fade so the user knows more cards exist
    - No 3D, no scale, no translation — the active card stays
      exactly where the layout puts it
-   - Dot indicator: clean pill animation, no shadow halo
-   - Smooth scroll-snap drives `active` via the same scroller
+   - The click target is the OUTER scroller item, NOT the
+     WalletCard itself, so clicking any card triggers activation
+     (fixes the desktop bug where clicking an inactive card
+     flipped it instead of activating it).
+   - Both pointer and wheel/trackpad scroll work on desktop.
+   - Dot indicator: clean pill, spring transition.
    ============================================================ */
 
 export function WalletCarousel({
@@ -23,7 +27,7 @@ export function WalletCarousel({
   const itemRefs = useRef([]);
   const [dragging, setDragging] = useState(false);
 
-  /* Sync scroll position when `active` changes externally (e.g. via dot click). */
+  /* Sync scroll position when `active` changes externally. */
   useEffect(() => {
     const el = scrollerRef.current;
     const target = itemRefs.current[active];
@@ -52,7 +56,6 @@ export function WalletCarousel({
 
   function handlePointerDown() { setDragging(true); }
   function handlePointerUp() {
-    /* Defer just long enough for the scroll-end snap to settle. */
     setTimeout(() => setDragging(false), 120);
   }
 
@@ -70,7 +73,7 @@ export function WalletCarousel({
           overflowX: 'auto',
           scrollSnapType: 'x mandatory',
           WebkitOverflowScrolling: 'touch',
-          padding: '4px 36px 12px',
+          padding: '4px 40px 12px',
           scrollBehavior: 'smooth',
         }}
       >
@@ -81,17 +84,27 @@ export function WalletCarousel({
               key={i}
               ref={(el) => { itemRefs.current[i] = el; }}
               data-name={`wallet-carousel-item-${i}`}
+              role="button"
+              tabIndex={0}
+              aria-label={`انتخاب کیف پول ${i + 1} از ${items.length}`}
               onClick={() => onActiveChange && onActiveChange(i)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onActiveChange && onActiveChange(i);
+                }
+              }}
               style={{
                 flexShrink: 0,
                 width: '88%',
                 scrollSnapAlign: 'center',
                 scrollSnapStop: 'always',
-                opacity: isActive ? 1 : 0.55,
+                opacity: isActive ? 1 : 0.45,
+                cursor: 'pointer',
                 transition: dragging
                   ? 'none'
                   : 'opacity var(--motion-base) var(--ease-out)',
-                cursor: 'pointer',
+                outline: 'none',
               }}
             >
               {renderItem(item, i, isActive)}
@@ -105,7 +118,7 @@ export function WalletCarousel({
         data-name="wallet-carousel-dots"
         style={{
           display: 'flex', justifyContent: 'center', alignItems: 'center',
-          gap: 6, marginTop: 8,
+          gap: 6, marginTop: 12,
         }}
       >
         {items.map((_, i) => {
