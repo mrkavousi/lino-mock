@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconButton, Icon, ServiceGridItem, PromoBanner } from '../design-system/index.js';
+import { IconButton, Icon, ServiceGridItem, PromoBanner, PageHeader } from '../design-system/index.js';
 import { financialCategories } from '../data.js';
 
 const OPERATOR_PHONE = { 'ایرانسل': '09300000000', 'همراه اول': '09100000000', 'رایتل': '09000000000' };
@@ -119,15 +119,9 @@ export function Financial({ dark, onOpenTransfer, onOpenFlow }) {
   });
 
   return (
-    <div data-name="financial-screen" style={{ background: bg, minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 18 }}>
+    <div data-name="financial-screen" style={{ background: bg, minHeight: '100%', padding: '20px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 18 }}>
       
-      {/* Header */}
-      <div data-name="header-row" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <IconButton icon="chevron-right" dark={dark} />
-        <div>
-          <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>خدمات مالی</span>
-        </div>
-      </div>
+      <PageHeader variant="title" dark={dark} title="خدمات مالی" />
 
       {/* Search Input Box */}
       <div style={{ position: 'relative' }}>

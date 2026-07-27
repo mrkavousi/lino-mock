@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconButton, Icon, Switch } from '../../design-system/index.js';
+import { IconButton, Icon, Switch, PageHeader } from '../../design-system/index.js';
 
 /** Notifications — independent Push / SMS / Email toggles. */
 export function NotificationsPage({ dark, onBack }) {
@@ -17,11 +17,8 @@ export function NotificationsPage({ dark, onBack }) {
   ];
 
   return (
-    <div data-name="notifications-page" style={{ background: bg, minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div data-name="header-row" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <IconButton icon="chevron-right" dark={dark} onClick={onBack} />
-        <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>اعلان‌ها</span>
-      </div>
+    <div data-name="notifications-page" style={{ background: bg, minHeight: '100%', padding: '20px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <PageHeader variant="back-title" dark={dark} title="اعلان‌ها" onBack={onBack} />
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {rows.map(r => (

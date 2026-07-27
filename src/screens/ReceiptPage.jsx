@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconButton, Icon, Button, ReceiptCard } from '../design-system/index.js';
+import { IconButton, Icon, Button, ReceiptCard, PageHeader } from '../design-system/index.js';
 import { copyToClipboard } from '../utils/clipboard.js';
 
 const STATUS_HERO = {
@@ -69,13 +69,9 @@ export function ReceiptPage({
   }
 
   return (
-    <div data-name="receipt-page" style={{ background: dark ? 'var(--dark-surface-page)' : '#FFFFFF', minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <div data-name="receipt-page" style={{ background: dark ? 'var(--dark-surface-page)' : '#FFFFFF', minHeight: '100%', padding: '20px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 16 }}>
 
-      {/* Header */}
-      <div data-name="header-row" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <IconButton icon="chevron-right" dark={dark} onClick={onBack} />
-        <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>{title}</span>
-      </div>
+      <PageHeader variant="back-title" dark={dark} title={title} onBack={onBack} />
 
       {/* Receipt Card */}
       <div data-name="receipt-hero" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, marginTop: 4 }}>

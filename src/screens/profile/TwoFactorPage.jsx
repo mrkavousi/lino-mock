@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconButton, Icon, Switch, Button } from '../../design-system/index.js';
+import { IconButton, Icon, Switch, Button, PageHeader } from '../../design-system/index.js';
 
 function generateCodes() {
   return Array.from({ length: 10 }, () => Math.random().toString(36).slice(2, 8).toUpperCase());
@@ -23,11 +23,8 @@ export function TwoFactorPage({ dark, onBack }) {
   ];
 
   return (
-    <div data-name="two-factor-page" style={{ background: bg, minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div data-name="header-row" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <IconButton icon="chevron-right" dark={dark} onClick={onBack} />
-        <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>ورود دو مرحله‌ای</span>
-      </div>
+    <div data-name="two-factor-page" style={{ background: bg, minHeight: '100%', padding: '20px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <PageHeader variant="back-title" dark={dark} title="ورود دو مرحله‌ای" onBack={onBack} />
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {methodRows.map(m => (

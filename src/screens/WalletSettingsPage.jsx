@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconButton, Icon, Button, Switch } from '../design-system/index.js';
+import { IconButton, Icon, Button, Switch, PageHeader } from '../design-system/index.js';
 
 const DEFAULT_SETTINGS = {
   IRR: { isFrozen: false, biometric: true, hideOnLaunch: true, notifications: true, dailyLimit: '50,000,000' },
@@ -68,20 +68,22 @@ export function WalletSettingsPage({ dark, wallet, onBack }) {
   };
 
   return (
-    <div data-name="wallet-settings-page" style={{ background: bg, minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <div data-name="wallet-settings-page" style={{ background: bg, minHeight: '100%', padding: '20px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 16 }}>
 
-      <div data-name="header-row" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <IconButton icon="chevron-right" dark={dark} onClick={onBack} />
-        <div>
-          <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>تنظیمات کیف پول</span>
-        </div>
-        <span style={{
-          fontSize: 10.5, fontWeight: 700, background: dark ? 'var(--lino-blue-soft-2)' : 'var(--lino-blue-soft)',
-          color: 'var(--lino-blue)', padding: '2px 8px', borderRadius: 8, fontFamily: 'var(--font-en)', marginRight: 'auto',
-        }}>
-          {wallet.currency}
-        </span>
-      </div>
+      <PageHeader
+        variant="back-title"
+        dark={dark}
+        title="تنظیمات کیف پول"
+        onBack={onBack}
+        action={
+          <span style={{
+            fontSize: 10.5, fontWeight: 700,
+            background: dark ? 'var(--lino-blue-soft-2)' : 'var(--lino-blue-soft)',
+            color: 'var(--lino-blue)', padding: '3px 9px', borderRadius: 999,
+            fontFamily: 'var(--font-en)',
+          }}>{wallet.currency}</span>
+        }
+      />
 
       {/* Change Wallet Password */}
       <div style={{ ...rowStyle, flexDirection: 'column', alignItems: 'stretch', gap: passwordOpen ? 14 : 0 }}>

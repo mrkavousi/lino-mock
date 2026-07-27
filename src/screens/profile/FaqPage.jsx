@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconButton, Icon } from '../../design-system/index.js';
+import { IconButton, Icon, PageHeader } from '../../design-system/index.js';
 
 const FAQ_ITEMS = [
   { q: 'چگونه می‌توانم در لینو ثبت‌نام کنم؟', a: 'با شماره موبایل خود ثبت‌نام کرده و کد تایید پیامکی را وارد کنید. سپس برای فعال‌سازی کامل حساب، احراز هویت (KYC) را تکمیل کنید.' },
@@ -29,11 +29,8 @@ export function FaqPage({ dark, onBack }) {
   const border = dark ? 'var(--dark-border)' : 'var(--border-subtle)';
 
   return (
-    <div data-name="faq-page" style={{ background: bg, minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div data-name="header-row" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <IconButton icon="chevron-right" dark={dark} onClick={onBack} />
-        <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>سوالات متداول</span>
-      </div>
+    <div data-name="faq-page" style={{ background: bg, minHeight: '100%', padding: '20px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <PageHeader variant="back-title" dark={dark} title="سوالات متداول" onBack={onBack} />
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         {FAQ_ITEMS.map((item, i) => {

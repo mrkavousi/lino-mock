@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { WalletCard, WalletCarousel, TransactionRow, SectionHeader, IconButton, Icon } from '../design-system/index.js';
+import { WalletCard, WalletCarousel, TransactionRow, SectionHeader, IconButton, Icon, PageHeader } from '../design-system/index.js';
 import { transactionsByCurrency, wallets, initialNotifications } from '../data.js';
 import { ReceiptPage } from './ReceiptPage.jsx';
 import { ShareAccountModal } from './ShareAccountModal.jsx';
@@ -107,47 +107,24 @@ export function Home({
       style={{
         background: bg, minHeight: '100%',
         padding: '20px 20px 120px',
-        display: 'flex', flexDirection: 'column', gap: 28,
+        display: 'flex', flexDirection: 'column', gap: 24,
         boxSizing: 'border-box',
       }}
     >
 
-      {/* ---- 1. Identity row (compact) ---- */}
-      <header data-name="header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div data-name="user-identity" style={{ display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer' }} onClick={onOpenProfile}>
-          <div
-            data-name="profile-avatar"
-            aria-label="پروفایل"
-            style={{
-              width: 36, height: 36, borderRadius: 999,
-              background: 'var(--lino-green)', color: 'var(--lino-blue)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontFamily: 'var(--font-en)', fontWeight: 800, fontSize: 14,
-            }}
-          >HB</div>
-          <div data-name="greeting-column">
-            <div style={{ fontFamily: 'var(--font-fa)', fontSize: 11, color: fg, opacity: 0.6 }}>سلام،</div>
-            <div style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 14, color: fg }}>
-              محمد هادی برکت
-              <span
-                onClick={(e) => { e.stopPropagation(); onOpenVerification && onOpenVerification(); }}
-                role="button"
-                aria-label="احراز هویت"
-                style={{
-                  marginRight: 8, background: 'var(--lino-green)', color: 'var(--lino-blue)',
-                  fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 9,
-                  padding: '2px 7px', borderRadius: 999, cursor: 'pointer',
-                  verticalAlign: 'middle',
-                }}
-              >سطح ۲</span>
-            </div>
-          </div>
-        </div>
-
-        <div data-name="header-actions" style={{ display: 'flex', gap: 8 }}>
+      {/* ---- 1. Identity header (sticky, with theme toggle) ---- */}
+      <PageHeader
+        variant="identity"
+        dark={dark}
+        name="محمد هادی برکت"
+        level="سطح ۲"
+        subtitle="سلام،"
+        avatarInitial="HB"
+        onProfile={onOpenProfile}
+        action={
           <IconButton icon={dark ? 'sun' : 'moon'} dark={dark} onClick={() => setDark(d => !d)} />
-        </div>
-      </header>
+        }
+      />
 
       {/* ---- 2. HERO: Wallet carousel (single, focused) ---- */}
       <section data-name="wallet-section" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>

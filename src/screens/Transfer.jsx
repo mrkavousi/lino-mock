@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Button, Icon } from '../design-system/index.js';
+import { Button, Icon, PageHeader } from '../design-system/index.js';
 import { copyToClipboard } from '../utils/clipboard.js';
 import { transactionsByCurrency } from '../data.js';
 
@@ -249,20 +249,23 @@ export function Transfer({ dark, onReturnWallet }) {
   const stepLabels = { country: 'انتخاب کشور مقصد', account: 'ثبت مشخصات حساب مقصد (IBAN)', amount: 'تعیین مقدار و ارز', verify: 'احراز هویت تکمیلی', confirm: 'توضیحات و تایید نهایی' };
 
   return (
-    <div data-name="transfer-screen" style={{ background: bg, minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 18 }}>
+    <div data-name="transfer-screen" style={{ background: bg, minHeight: '100%', padding: '20px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 18 }}>
 
-      {/* Header */}
-      <div data-name="header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 40, height: 40, borderRadius: 12, background: 'var(--lino-blue)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Icon name="globe" size={22} color="#fff" />
+      <PageHeader
+        variant="title"
+        dark={dark}
+        title="انتقال بین‌المللی لینو"
+        subtitle="ارسال مستقیم پول به حساب‌های بانکی معتبر جهان"
+        action={
+          <div style={{
+            width: 36, height: 36, borderRadius: 10,
+            background: 'var(--lino-blue)', color: '#fff',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+          }}>
+            <Icon name="globe" size={18} color="#fff" />
           </div>
-          <div>
-            <h1 style={{ margin: 0, fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>انتقال و حواله بین‌المللی لینو</h1>
-            <p style={{ margin: 0, fontFamily: 'var(--font-fa)', fontSize: 11, color: fgSec }}>ارسال مستقیم پول به تمام حساب‌های بانکی معتبر جهان</p>
-          </div>
-        </div>
-      </div>
+        }
+      />
 
       {/* Main Mode Navigation Tabs (درخواست جدید / پیگیری درخواست / سوابق درخواست‌ها) */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, background: cardBg, padding: 4, borderRadius: 16, border: `1px solid ${border}` }}>

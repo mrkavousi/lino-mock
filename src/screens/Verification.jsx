@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconButton, Icon, Button, ProgressBar } from '../design-system/index.js';
+import { IconButton, Icon, Button, ProgressBar, PageHeader } from '../design-system/index.js';
 
 const CURRENT_LEVEL = 2;
 const LEVELS = [
@@ -87,11 +87,8 @@ export function Verification({ dark, onBack }) {
   }
 
   return (
-    <div data-name="verification-screen" style={{ background: dark ? 'var(--dark-surface-page)' : '#fff', minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <div data-name="header-row" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <IconButton icon="chevron-right" dark={dark} onClick={onBack} />
-        <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>احراز هویت</span>
-      </div>
+    <div data-name="verification-screen" style={{ background: dark ? 'var(--dark-surface-page)' : '#fff', minHeight: '100%', padding: '20px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <PageHeader variant="back-title" dark={dark} title="احراز هویت" onBack={onBack} />
 
       <div data-name="current-level-hero-card" style={{ background: 'linear-gradient(135deg,var(--lino-blue),var(--lino-blue-2))', borderRadius: 20, padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div data-name="current-level-summary-row" style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-fa)', fontSize: 12, color: '#fff' }}>

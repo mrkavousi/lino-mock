@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { IconButton, Icon } from '../design-system/index.js';
+import { IconButton, Icon, PageHeader } from '../design-system/index.js';
 import { purchaseHistory } from '../data.js';
 import { copyToClipboard } from '../utils/clipboard.js';
 import { ReceiptPage } from './ReceiptPage.jsx';
@@ -72,16 +72,15 @@ export function TransactionCenter({ dark, onBack }) {
   }
 
   return (
-    <div data-name="transaction-center-screen" style={{ background: bg, minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 18, position: 'relative' }}>
+    <div data-name="transaction-center-screen" style={{ background: bg, minHeight: '100%', padding: '20px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 18, position: 'relative' }}>
       
-      {/* Header */}
-      <div data-name="header-row" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <IconButton icon="chevron-right" dark={dark} onClick={onBack} />
-        <div>
-          <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>سوابق خرید و تراکنش‌ها</span>
-          <div style={{ fontFamily: 'var(--font-fa)', fontSize: 11, color: fgSec }}>مشاهده جزییات خریدهای گیفت کارت و تراکنش‌های بانکی</div>
-        </div>
-      </div>
+      <PageHeader
+        variant="back-title"
+        dark={dark}
+        title="سوابق تراکنش‌ها"
+        subtitle="خریدهای گیفت کارت و تراکنش‌های بانکی"
+        onBack={onBack}
+      />
 
       {/* Real-time Search Input */}
       <div data-name="search-bar" style={{

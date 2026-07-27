@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { WalletCard, WalletCarousel, TransactionRow, SectionHeader, Button, Icon, BottomSheet, CenteredModal } from '../design-system/index.js';
+import { WalletCard, WalletCarousel, TransactionRow, SectionHeader, Button, Icon, BottomSheet, CenteredModal, PageHeader } from '../design-system/index.js';
 import { wallets, transactionsByCurrency } from '../data.js';
 import { ReceiptPage } from './ReceiptPage.jsx';
 
@@ -73,28 +73,36 @@ export function Cards({
       style={{
         background: bg, minHeight: '100%',
         padding: '20px 20px 120px',
-        display: 'flex', flexDirection: 'column', gap: 28,
+        display: 'flex', flexDirection: 'column', gap: 24,
         boxSizing: 'border-box',
       }}
     >
-      {/* ---- 1. Compact header (just primary action) ---- */}
-      <header data-name="header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{
-            width: 36, height: 36, borderRadius: 10,
-            background: 'var(--lino-blue-soft)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-          }}>
-            <Icon name="credit-card" size={18} color="var(--lino-blue)" />
-          </div>
-          <h1 style={{ margin: 0, fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 16, color: fg }}>
-            کارت‌های من
-          </h1>
-        </div>
-        <Button variant="primary" size="sm" icon="plus" onClick={() => setNewCardModalOpen(true)}>
-          کارت جدید
-        </Button>
-      </header>
+      {/* ---- 1. Compact title header (with new-card action) ---- */}
+      <PageHeader
+        variant="title"
+        dark={dark}
+        title="کارت‌های من"
+        action={
+          <button
+            onClick={() => setNewCardModalOpen(true)}
+            aria-label="کارت جدید"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 4,
+              height: 32, padding: '0 12px', borderRadius: 999,
+              background: 'var(--lino-blue)', color: '#FFFFFF', border: 'none',
+              fontFamily: 'var(--font-fa)', fontWeight: 600, fontSize: 12,
+              cursor: 'pointer', boxShadow: '0 2px 6px rgba(6,71,137,0.20)',
+              transition: 'transform var(--motion-fast) var(--ease-spring-2)',
+            }}
+            onMouseDown={(e) => e.currentTarget.style.transform = 'scale(0.96)'}
+            onMouseUp={(e) => e.currentTarget.style.transform = 'scale(1)'}
+            onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+          >
+            <Icon name="plus" size={14} color="#FFFFFF" />
+            <span>کارت جدید</span>
+          </button>
+        }
+      />
 
       {/* ---- 2. HERO: Card carousel ---- */}
       <section data-name="cards-carousel-section" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>

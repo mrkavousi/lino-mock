@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconButton, Icon, Button, BottomSheet } from '../design-system/index.js';
+import { IconButton, Icon, Button, BottomSheet, PageHeader } from '../design-system/index.js';
 import { wallets } from '../data.js';
 
 const CCY_CONFIG = {
@@ -170,15 +170,9 @@ export function CurrencyExchange({ dark, onBack }) {
   }
 
   return (
-    <div data-name="currency-exchange-screen" style={{ background: bg, minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 20 }}>
+    <div data-name="currency-exchange-screen" style={{ background: bg, minHeight: '100%', padding: '20px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 20 }}>
       
-      {/* Header Bar */}
-      <div data-name="header-row" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <IconButton icon="chevron-right" dark={dark} onClick={onBack} />
-        <div>
-          <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>تبدیل و تبادل ارز</span>
-        </div>
-      </div>
+      <PageHeader variant="back-title" dark={dark} title="تبدیل و تبادل ارز" onBack={onBack} />
 
       {/* Main Swap Card Box */}
       <div style={{

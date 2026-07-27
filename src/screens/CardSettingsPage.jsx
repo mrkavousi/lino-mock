@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconButton, Icon, Button, Switch } from '../design-system/index.js';
+import { IconButton, Icon, Button, Switch, PageHeader } from '../design-system/index.js';
 import { copyToClipboard } from '../utils/clipboard.js';
 
 const DEFAULT_DAILY_LIMIT = {
@@ -97,12 +97,9 @@ export function CardSettingsPage({ dark, wallet, settings = {}, onUpdateSettings
   };
 
   return (
-    <div data-name="card-settings-page" style={{ background: bg, minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <div data-name="card-settings-page" style={{ background: bg, minHeight: '100%', padding: '20px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 16 }}>
 
-      <div data-name="header-row" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <IconButton icon="chevron-right" dark={dark} onClick={onBack} />
-        <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>تنظیمات کارت</span>
-      </div>
+      <PageHeader variant="back-title" dark={dark} title="تنظیمات کارت" onBack={onBack} />
 
       {/* Card Header Summary — name, currency badge, status, number + Copy */}
       <div data-name="card-summary-box" style={{

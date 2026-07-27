@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconButton, Icon } from '../design-system/index.js';
+import { IconButton, Icon, PageHeader } from '../design-system/index.js';
 import heroImg from '../assets/international_hero.jpg';
 
 export const CURRENCY_TRANSFER_RATES = {
@@ -39,24 +39,21 @@ export function International({ dark, onOpenFlow }) {
   const showStreaming = activeTab === 'all' || activeTab === 'streaming';
 
   return (
-    <div data-name="international-screen" style={{ background: bg, minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 20 }}>
+    <div data-name="international-screen" style={{ background: bg, minHeight: '100%', padding: '20px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 20 }}>
       
-      {/* Header Bar */}
-      <div data-name="header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <IconButton icon="chevron-right" dark={dark} />
-          <div>
-            <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>خدمات بین‌المللی</span>
-          </div>
-        </div>
-        <span style={{
-          background: 'var(--lino-green)', color: 'var(--lino-blue)',
-          fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 10, padding: '4px 10px', borderRadius: 999,
-          boxShadow: '0 2px 8px rgba(183,221,0,0.25)'
-        }}>
-          ویژه کاربران لینو
-        </span>
-      </div>
+      <PageHeader
+        variant="title"
+        dark={dark}
+        title="خدمات بین‌المللی"
+        action={
+          <span style={{
+            background: 'var(--lino-green)', color: 'var(--lino-blue)',
+            fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 10,
+            padding: '4px 10px', borderRadius: 999,
+            boxShadow: '0 2px 8px rgba(183,221,0,0.25)',
+          }}>ویژه لینو</span>
+        }
+      />
 
       {/* Hero Marketing Banner with Generated Photo */}
       <div data-name="international-hero-card" style={{

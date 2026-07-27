@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconButton, Icon, Button, BottomSheet } from '../design-system/index.js';
+import { IconButton, Icon, Button, BottomSheet, PageHeader } from '../design-system/index.js';
 import heroImg from '../assets/investment_hero.jpg';
 
 export const INVESTMENT_FUNDS = [
@@ -40,24 +40,22 @@ export function Investment({ dark }) {
   }
 
   return (
-    <div data-name="investment-screen" style={{ background: bg, minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 20 }}>
+    <div data-name="investment-screen" style={{ background: bg, minHeight: '100%', padding: '20px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 20 }}>
       
-      {/* Header Bar */}
-      <div data-name="header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <IconButton icon="chevron-right" dark={dark} />
-          <div>
-            <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>سرمایه‌گذاری و مدیریت ثروت</span>
-          </div>
-        </div>
-        <span style={{
-          background: 'linear-gradient(135deg, var(--status-gold) 0%, var(--status-gold-2) 100%)', color: '#000000',
-          fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 10, padding: '4px 10px', borderRadius: 999,
-          boxShadow: '0 2px 8px rgba(255,190,50,0.3)'
-        }}>
-          سود تا ۳۵٪ سالانه
-        </span>
-      </div>
+      <PageHeader
+        variant="title"
+        dark={dark}
+        title="سرمایه‌گذاری"
+        action={
+          <span style={{
+            background: 'linear-gradient(135deg, var(--status-gold) 0%, var(--status-gold-2) 100%)',
+            color: '#000000',
+            fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 10,
+            padding: '4px 10px', borderRadius: 999,
+            boxShadow: '0 2px 8px rgba(255,190,50,0.3)',
+          }}>سود تا ۳۵٪</span>
+        }
+      />
 
       {/* Hero Marketing Banner with Generated Asset */}
       <div data-name="investment-hero-card" style={{

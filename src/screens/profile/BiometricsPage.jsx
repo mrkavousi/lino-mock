@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconButton, Icon, Button } from '../../design-system/index.js';
+import { IconButton, Icon, Button, PageHeader } from '../../design-system/index.js';
 
 const MAX_FINGERPRINTS = 5;
 
@@ -38,11 +38,8 @@ export function BiometricsPage({ dark, onBack }) {
   }
 
   return (
-    <div data-name="biometrics-page" style={{ background: bg, minHeight: '100%', padding: '16px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div data-name="header-row" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <IconButton icon="chevron-right" dark={dark} onClick={onBack} />
-        <span style={{ fontFamily: 'var(--font-fa)', fontWeight: 700, fontSize: 18, color: fg }}>اثر انگشت و تشخیص چهره</span>
-      </div>
+    <div data-name="biometrics-page" style={{ background: bg, minHeight: '100%', padding: '20px 20px 100px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <PageHeader variant="back-title" dark={dark} title="اثر انگشت و تشخیص چهره" onBack={onBack} />
 
       <div style={{
         background: 'linear-gradient(135deg, var(--lino-blue) 0%, var(--lino-blue-2) 100%)',
